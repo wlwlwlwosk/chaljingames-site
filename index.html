@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+  ═══════════════════════════════════════════════════════════════════════════
+   CONFIG — 나중에 바꿀 값은 전부 "바로 아래 <script>의 SITE_CONFIG" 한 곳에 모아 두었습니다.
+   · 네이버 게임 라운지 URL이 발급되면  naverLoungeUrl  에만 주소를 넣으면 버튼이 자동 활성화됩니다.
+   · 구글플레이·스팀·앱스토어 페이지가 열리면 googlePlayUrl / steamUrl / appStoreUrl 에 주소를 넣으세요.
+   · 사업자등록번호가 발급되면 businessNo 의 "발급 진행 중"을 실제 번호로 바꾸세요.
+   · 문의 이메일·개인정보처리방침·계정 삭제 링크도 같은 블록에서 바꿀 수 있습니다.
+   (아래 <script id="site-config"> 안이 유일한 수정 위치이며, HTML 본문은 손대지 않아도 됩니다.)
+   ═══════════════════════════════════════════════════════════════════════════
+-->
+<!-- ── CONFIG (수정 위치): 아래 SITE_CONFIG 값만 바꾸면 페이지 전체에 반영됩니다 ── -->
+<script id="site-config">
+  window.SITE_CONFIG = {
+    naverLoungeUrl: "",          // 네이버 게임 라운지 URL — 비어 있으면 "준비 중" 버튼(클릭 시 안내 토스트)
+    googlePlayUrl: "",           // Google Play 스토어 URL — 비어 있으면 "심사중" 버튼
+    steamUrl: "",                // Steam 상점 URL — 비어 있으면 "출시 준비중" 버튼
+    appStoreUrl: "",             // App Store URL — 비어 있으면 "출시 준비중" 버튼
+    email: "ahemsansdml123@gmail.com",
+    businessNo: "발급 진행 중",  // 사업자등록번호 발급 후 실제 번호로 교체 (예: "123-45-67890")
+    privacyUrl: "https://monumental-phoenix-555968.netlify.app/",
+    accountDeletionUrl: "https://monumental-phoenix-555968.netlify.app/#account-deletion"
+  };
+</script>
+<title>찰진게임즈 — 나만의 RPG | 공식 홈페이지</title>
+<meta name="description" content="찰진게임즈의 도트형 핵앤슬래시 '나만의 RPG' 공식 홈페이지. 무한한 파밍과 규제 없는 빌드의 자유도를 가진 크로스플랫폼 게임. Google Play 비공개 테스트 Alpha 0.1.0 심사중, Steam·App Store 출시 준비중.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0a0d13">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="찰진게임즈 (Chaljin Games)">
+<meta property="og:title" content="찰진게임즈 — 나만의 RPG | 공식 홈페이지">
+<meta property="og:description" content="무한한 파밍과 규제 없는 빌드의 자유도를 가진 도트형 핵앤슬래시. Google Play 비공개 테스트 Alpha 0.1.0 심사중, Steam·App Store 출시 준비중.">
+<meta property="og:image" content="assets/feature-1024x500.png">
+<link rel="icon" type="image/png" href="assets/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/icon-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&amp;family=Press+Start+2P&amp;display=swap" rel="stylesheet">
+<style>
+/* ───────── 기본 토큰 ───────── */
+:root{
+  --bg:#0a0d13;
+  --bg-2:#0f141e;
+  --panel:#141b27;
+  --panel-2:#1a2231;
+  --line:#2a3345;
+  --line-2:#3c4a61;
+  --text:#eef2f8;
+  --muted:#a8b2c3;
+  --faint:#7f8a9e;
+  --gold:#f2b24c;
+  --gold-2:#ffd27a;
+  --amber:#c77a2b;
+  --cyan:#5fd9e6;
+  --cyan-soft:rgba(95,217,230,.12);
+  --shadow:#04060a;
+  --max:1160px;
+  --font-sans:"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+  --font-pixel:"Press Start 2P","Courier New",Courier,monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:88px; -webkit-text-size-adjust:100%}
+body{
+  margin:0; min-height:100vh;
+  color:var(--text);
+  font-family:var(--font-sans);
+  font-size:16px; line-height:1.7;
+  word-break:keep-all; overflow-wrap:anywhere;
+  background:
+    radial-gradient(900px 520px at 10% 12%, rgba(242,178,76,.10), transparent 60%),
+    radial-gradient(900px 620px at 94% 4%, rgba(95,217,230,.08), transparent 60%),
+    linear-gradient(180deg,#0a0d13 0%, #0c1018 45%, #090c12 100%);
+  background-attachment:fixed;
+}
+body::before{
+  content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
+  background-image:
+    linear-gradient(rgba(255,255,255,.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.028) 1px, transparent 1px);
+  background-size:32px 32px;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%, transparent 72%);
+  mask-image:linear-gradient(180deg,#000 0%, transparent 72%);
+}
+img{max-width:100%; display:block}
+a{color:inherit}
+button{font:inherit}
+::selection{background:var(--gold); color:#1a1205}
+main,.site-footer{position:relative; z-index:1}
+.wrap{width:100%; max-width:var(--max); margin:0 auto; padding:0 24px}
+.skip-link{position:absolute; left:-9999px; top:10px; z-index:200; background:var(--gold); color:#1a1205; font-weight:700; padding:8px 14px; border-radius:4px; text-decoration:none}
+.skip-link:focus{left:12px}
+
+/* ───────── 버튼 ───────── */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  border:2px solid transparent; border-radius:4px;
+  padding:12px 18px; font-weight:700; font-size:14.5px; line-height:1.3;
+  text-decoration:none; text-align:center; cursor:pointer;
+  box-shadow:4px 4px 0 var(--shadow);
+  transition:transform .08s ease, box-shadow .08s ease, background .15s ease, border-color .15s ease, color .15s ease;
+  user-select:none;
+}
+.btn:active{transform:translate(3px,3px); box-shadow:1px 1px 0 var(--shadow)}
+.btn:focus-visible{outline:3px solid var(--cyan); outline-offset:2px}
+.btn-primary{background:var(--gold); color:#1a1205; border-color:var(--gold-2)}
+.btn-primary:hover{background:var(--gold-2)}
+.btn-ghost{background:#131a26; color:var(--text); border-color:var(--line-2)}
+.btn-ghost:hover{border-color:var(--gold); color:var(--gold-2)}
+.btn .lbl-on{display:none}
+.btn .lbl-off{display:inline}
+.btn[data-ready="true"] .lbl-on{display:inline}
+.btn[data-ready="true"] .lbl-off{display:none}
+.btn[aria-disabled="true"]{opacity:.72; cursor:not-allowed}
+.btn[aria-disabled="true"]:active{transform:none; box-shadow:4px 4px 0 var(--shadow)}
+.btn-ghost[aria-disabled="true"]:hover{border-color:var(--line-2); color:var(--muted)}
+.btn-wide{width:100%}
+
+/* ───────── 헤더 ───────── */
+.site-header{
+  position:sticky; top:0; z-index:60;
+  background:rgba(10,13,19,.88);
+  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex; align-items:center; gap:12px; min-height:68px}
+.brand{display:flex; align-items:center; gap:10px; text-decoration:none; margin-right:auto; flex:none}
+.brand img{width:38px; height:38px; border:2px solid var(--line-2); border-radius:6px; box-shadow:2px 2px 0 var(--shadow)}
+.brand-text strong{display:block; font-size:16px; font-weight:900; letter-spacing:-.01em; line-height:1.2}
+.brand-text small{display:block; font-family:var(--font-pixel); font-size:7px; letter-spacing:.05em; color:var(--gold); margin-top:4px; line-height:1}
+.nav{display:flex; align-items:center; gap:2px}
+.nav a{text-decoration:none; font-size:14.5px; font-weight:600; color:var(--muted); padding:8px 12px; border-radius:6px; transition:color .15s ease, background .15s ease}
+.nav a:hover,.nav a:focus-visible{color:var(--gold-2); background:rgba(242,178,76,.08)}
+.nav a:focus-visible{outline:2px solid var(--cyan); outline-offset:1px}
+.header-cta{padding:9px 14px; font-size:13.5px; box-shadow:3px 3px 0 var(--shadow); flex:none}
+.nav-toggle{
+  display:none; align-items:center; justify-content:center;
+  background:#131a26; color:var(--text); border:2px solid var(--line-2); border-radius:4px;
+  padding:8px 10px; font-size:13px; font-weight:700; cursor:pointer; flex:none;
+}
+.nav-toggle:focus-visible{outline:3px solid var(--cyan); outline-offset:2px}
+
+/* ───────── 히어로 ───────── */
+.hero{padding:56px 0 68px; position:relative}
+.hero-grid{display:grid; grid-template-columns:minmax(0,1.02fr) minmax(0,1.08fr); gap:44px; align-items:center}
+.eyebrow{
+  display:inline-flex; align-items:center; gap:10px; margin:0 0 18px;
+  font-family:var(--font-pixel); font-size:9px; letter-spacing:.08em; color:var(--gold); text-transform:uppercase;
+}
+.eyebrow::before{content:""; width:9px; height:9px; background:var(--gold); flex:none}
+.title{font-size:clamp(44px,7.4vw,78px); font-weight:900; line-height:1.04; letter-spacing:-.04em; margin:0 0 10px}
+.title .accent{color:var(--gold)}
+.title-en{font-family:var(--font-pixel); font-size:clamp(8px,1.15vw,11px); letter-spacing:.12em; color:var(--faint); margin:0 0 22px; line-height:1.7}
+.tagline{font-size:clamp(19px,2.5vw,26px); font-weight:700; line-height:1.52; letter-spacing:-.02em; margin:0 0 16px}
+.tagline .hl{color:var(--gold-2); background:linear-gradient(transparent 64%, rgba(242,178,76,.24) 64%); padding:0 2px}
+.hero-desc{color:var(--muted); font-size:16px; margin:0 0 26px; max-width:58ch}
+.hero-actions{display:flex; gap:12px; flex-wrap:wrap; margin-bottom:22px}
+.hero-status{display:flex; gap:8px; flex-wrap:wrap; list-style:none; padding:0; margin:0}
+.hero-status li{
+  display:inline-flex; align-items:center; gap:7px;
+  font-size:13px; font-weight:500; color:var(--muted);
+  border:1px solid var(--line); background:rgba(20,27,39,.78); border-radius:4px; padding:5px 10px;
+}
+.dot{width:7px; height:7px; flex:none; background:var(--faint)}
+.dot--gold{background:var(--gold)}
+.dot--cyan{background:var(--cyan)}
+
+.hero-art{position:relative; min-width:0}
+.hero-frame{
+  position:relative; padding:8px;
+  border:2px solid var(--line-2); background:var(--panel);
+  box-shadow:8px 8px 0 rgba(0,0,0,.5);
+}
+.hero-frame img{width:100%; height:auto; aspect-ratio:1024 / 500; object-fit:cover; border:1px solid #000}
+.px-corner{position:absolute; width:12px; height:12px; background:var(--gold); z-index:2; pointer-events:none}
+.px-corner.tl{top:-5px; left:-5px}
+.px-corner.tr{top:-5px; right:-5px}
+.px-corner.bl{bottom:-5px; left:-5px}
+.px-corner.br{bottom:-5px; right:-5px}
+.art-caption{display:flex; justify-content:space-between; gap:10px; margin-top:14px; font-family:var(--font-pixel); font-size:8px; letter-spacing:.08em; color:var(--faint); line-height:1.6}
+
+/* ───────── 섹션 공통 ───────── */
+.section{padding:72px 0; border-top:1px solid rgba(42,51,69,.6)}
+.section-head{margin-bottom:32px; max-width:760px}
+.sec-eyebrow{font-family:var(--font-pixel); font-size:9px; letter-spacing:.1em; color:var(--gold); margin:0 0 14px; line-height:1.6}
+.sec-title{font-size:clamp(26px,3.6vw,38px); font-weight:900; letter-spacing:-.03em; line-height:1.3; margin:0 0 12px}
+.sec-lead{color:var(--muted); font-size:16.5px; margin:0}
+
+/* ───────── 게임 소개 ───────── */
+.feat-grid{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px}
+.feat{
+  position:relative; padding:22px 20px 24px;
+  background:linear-gradient(180deg, var(--panel) 0%, #111722 100%);
+  border:2px solid var(--line);
+  box-shadow:5px 5px 0 rgba(0,0,0,.35);
+  transition:transform .15s ease, border-color .15s ease;
+}
+.feat::before{content:""; position:absolute; left:-2px; top:-2px; width:36px; height:3px; background:var(--gold)}
+.feat:hover{transform:translateY(-2px); border-color:var(--line-2)}
+.feat-no{display:block; font-family:var(--font-pixel); font-size:9px; letter-spacing:.08em; color:var(--gold); margin-bottom:14px; line-height:1.6}
+.feat h3{font-size:19px; font-weight:900; letter-spacing:-.02em; margin:0 0 8px; line-height:1.4}
+.feat p{color:var(--muted); font-size:14.5px; line-height:1.72; margin:0}
+
+.spec{
+  display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1px;
+  margin:22px 0 0; background:var(--line); border:2px solid var(--line);
+  box-shadow:5px 5px 0 rgba(0,0,0,.35);
+}
+.spec-item{background:#0f141e; padding:14px 16px; min-width:0}
+.spec-item dt{font-size:12px; font-weight:600; color:var(--faint); letter-spacing:.02em; margin:0 0 4px; line-height:1.5}
+.spec-item dd{margin:0; font-size:14.5px; font-weight:700; color:var(--text); line-height:1.55}
+.spec-item dd.code{font-family:"Courier New",Courier,monospace; font-size:13.5px; letter-spacing:-.01em; word-break:break-all}
+
+/* ───────── 플랫폼 현황 ───────── */
+.plat-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:16px}
+.plat{
+  display:flex; flex-direction:column; gap:14px;
+  padding:22px 20px 22px;
+  background:linear-gradient(180deg,#151c29 0%, #10151f 100%);
+  border:2px solid var(--line);
+  box-shadow:5px 5px 0 rgba(0,0,0,.35);
+}
+.plat-top{display:flex; align-items:center; gap:12px}
+.plat-glyph{
+  flex:none; width:54px; height:54px;
+  display:grid; place-items:center;
+  font-family:var(--font-pixel); font-size:9px; letter-spacing:.02em; color:var(--gold-2);
+  background:#0c1119; border:2px solid var(--line-2); line-height:1;
+}
+.plat h3{font-size:19px; font-weight:900; letter-spacing:-.01em; margin:0; line-height:1.3}
+.plat-sub{font-size:12.5px; font-weight:600; color:var(--faint); margin:2px 0 0; line-height:1.4}
+.badge{
+  display:inline-flex; align-items:center; gap:0;
+  font-size:12.5px; font-weight:700; line-height:1.4;
+  padding:4px 10px; border-radius:3px; border:1px solid; width:max-content;
+}
+.badge-review{color:#1a1205; background:var(--gold); border-color:var(--gold-2)}
+.badge-soon{color:var(--cyan); background:var(--cyan-soft); border-color:rgba(95,217,230,.42)}
+.plat p{color:var(--muted); font-size:14.5px; margin:0; flex:1 1 auto}
+.plat-meta{font-size:13px; color:var(--faint); margin:0; padding-top:12px; border-top:1px dashed var(--line)}
+
+/* ───────── 사전예약 ───────── */
+.prereg{
+  position:relative;
+  display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr); gap:28px; align-items:center;
+  padding:34px 34px 36px;
+  border:2px solid var(--gold);
+  background:linear-gradient(135deg, #1a1c21 0%, #141a26 55%, #101925 100%);
+  box-shadow:8px 8px 0 rgba(0,0,0,.45);
+}
+.prereg .sec-title{margin-bottom:10px}
+.prereg p{color:var(--muted); font-size:15.5px; margin:0}
+.prereg-actions{display:flex; flex-direction:column; gap:12px; min-width:0}
+.prereg-note{font-size:13px; line-height:1.65; color:var(--faint); margin:2px 0 0}
+.prereg-summary{line-height:1.9; color:var(--muted); margin:10px 0 18px}
+.prereg-summary strong{color:var(--gold-2); font-weight:700}
+.steps{list-style:none; counter-reset:step; margin:18px 0 0; padding:0; display:grid; gap:10px}
+.steps li{position:relative; counter-increment:step; padding-left:38px; color:var(--muted); font-size:14.5px; line-height:1.65}
+.steps li::before{
+  content:counter(step, decimal-leading-zero);
+  position:absolute; left:0; top:1px;
+  width:28px; height:24px; display:grid; place-items:center;
+  font-family:var(--font-pixel); font-size:8px; color:var(--gold);
+  background:#0c1119; border:1px solid var(--line-2); line-height:1;
+}
+
+/* ───────── 스튜디오 ───────── */
+.about-grid{display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:16px; align-items:start}
+.card{
+  background:linear-gradient(180deg, var(--panel) 0%, #111722 100%);
+  border:2px solid var(--line);
+  padding:26px 24px;
+  box-shadow:5px 5px 0 rgba(0,0,0,.35);
+  min-width:0;
+}
+.card h3{font-size:20px; font-weight:900; letter-spacing:-.02em; margin:0 0 4px; line-height:1.35}
+.card .card-en{font-family:var(--font-pixel); font-size:8px; letter-spacing:.1em; color:var(--gold); margin:0 0 14px; line-height:1.6}
+.card > p{color:var(--muted); font-size:14.5px; margin:0 0 16px}
+.studio-list{list-style:none; margin:14px 0 0; padding:0}
+.studio-list li{display:flex; gap:14px; padding:12px 0; border-top:1px solid var(--line); font-size:15px; line-height:1.6}
+.studio-list .k{flex:0 0 118px; color:var(--faint); font-size:13.5px; font-weight:600; padding-top:2px}
+.studio-list .v{font-weight:600; min-width:0}
+.studio-list .v a{color:var(--gold-2); text-decoration:underline; text-underline-offset:3px; word-break:break-all}
+.studio-list .v a:hover{color:var(--text)}
+.studio-list .v .mono{font-family:"Courier New",Courier,monospace; font-size:13.5px; word-break:break-all}
+.legal-link{
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  text-decoration:none; padding:14px 16px; margin-bottom:10px;
+  border:2px solid var(--line); background:#0f141e;
+  transition:border-color .15s ease, background .15s ease;
+}
+.legal-link:last-of-type{margin-bottom:0}
+.legal-link:hover,.legal-link:focus-visible{border-color:var(--gold); background:#121926}
+.legal-link:focus-visible{outline:3px solid var(--cyan); outline-offset:2px}
+.legal-link strong{display:block; font-size:15px; font-weight:700; line-height:1.45}
+.legal-link small{display:block; font-size:12.5px; font-weight:500; color:var(--faint); line-height:1.5; margin-top:2px}
+.legal-link .arrow{font-family:var(--font-pixel); font-size:10px; color:var(--gold); flex:none; line-height:1}
+
+/* ───────── 푸터 ───────── */
+.site-footer{border-top:1px solid var(--line); background:rgba(9,12,17,.72); padding:30px 0 38px; margin-top:8px}
+.footer-top{display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap}
+.footer-brand{display:flex; align-items:center; gap:10px; font-weight:900; font-size:15px; text-decoration:none}
+.footer-brand img{width:28px; height:28px; border:2px solid var(--line-2); border-radius:4px}
+.footer-links{display:flex; gap:6px 16px; flex-wrap:wrap; font-size:13.5px}
+.footer-links a{color:var(--muted); text-decoration:none; padding:4px 0}
+.footer-links a:hover,.footer-links a:focus-visible{color:var(--gold-2)}
+.footer-meta{display:flex; justify-content:space-between; gap:8px 18px; flex-wrap:wrap; margin-top:18px; padding-top:16px; border-top:1px solid rgba(42,51,69,.55); font-size:12.5px; color:var(--faint); line-height:1.7}
+.footer-meta .pixel{font-family:var(--font-pixel); font-size:7px; letter-spacing:.08em; line-height:1.8; color:var(--faint)}
+.footer-meta .sep{margin:0 6px; opacity:.6}
+
+/* ───────── 토스트 ───────── */
+.toast{
+  position:fixed; left:50%; bottom:24px; z-index:120;
+  max-width:min(440px, calc(100vw - 32px));
+  padding:12px 18px; border:2px solid var(--gold); border-radius:4px;
+  background:#161e2c; color:var(--text); font-size:14px; font-weight:500; line-height:1.55;
+  box-shadow:5px 5px 0 rgba(0,0,0,.5);
+  opacity:0; transform:translate(-50%, 14px); pointer-events:none;
+  transition:opacity .22s ease, transform .22s ease;
+}
+.toast.show{opacity:1; transform:translate(-50%, 0)}
+
+/* ───────── 반응형 ───────── */
+@media (max-width:1000px){
+  .feat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .spec{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  .nav-toggle{display:inline-flex}
+  .nav{
+    display:none;
+  }
+  .nav.open{
+    display:flex; position:absolute; top:100%; left:0; right:0;
+    flex-direction:column; align-items:stretch; gap:0;
+    background:#0d121b; border-top:1px solid var(--line); border-bottom:2px solid var(--line-2);
+    padding:8px 18px 14px; box-shadow:0 14px 26px rgba(0,0,0,.45);
+  }
+  .nav.open a{padding:13px 8px; font-size:16px; color:var(--text); border-bottom:1px solid rgba(255,255,255,.06); border-radius:0}
+  .nav.open a:last-child{border-bottom:0}
+  .hero{padding:36px 0 48px}
+  .hero-grid{grid-template-columns:minmax(0,1fr); gap:32px}
+  .hero-art{order:2}
+  .section{padding:54px 0}
+  .prereg{grid-template-columns:minmax(0,1fr); padding:26px 22px 28px}
+  .about-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+  .wrap{padding:0 18px}
+  .header-inner{gap:8px; min-height:62px}
+  .brand img{width:34px; height:34px}
+  .brand-text strong{font-size:15px}
+  .header-cta{padding:8px 11px; font-size:12.5px}
+  .feat-grid{grid-template-columns:minmax(0,1fr)}
+  .hero-actions .btn{flex:1 1 auto}
+  .card{padding:22px 18px}
+  .prereg{padding:24px 18px 26px}
+  .studio-list .k{flex:0 0 96px; font-size:13px}
+  .studio-list li{font-size:14.5px; gap:10px}
+  .spec-item{padding:12px}
+  .spec-item dd{font-size:13.5px}
+  .footer-meta{flex-direction:column}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none !important; animation:none !important}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+<!-- ───────── 헤더 ───────── -->
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="찰진게임즈 홈으로 이동">
+      <img src="assets/icon-512.png" width="38" height="38" alt="찰진게임즈 로고">
+      <span class="brand-text">
+        <strong>찰진게임즈</strong>
+        <small>CHALJIN GAMES</small>
+      </span>
+    </a>
+    <nav class="nav" id="siteNav" aria-label="주요 메뉴">
+      <a href="#game">게임 소개</a>
+      <a href="#platforms">플랫폼</a>
+      <a href="#prereg">사전예약</a>
+      <a href="#about">회사·문의</a>
+    </nav>
+    <a class="btn btn-primary header-cta" href="#prereg">사전예약</a>
+    <button type="button" class="nav-toggle" id="navToggle" aria-controls="siteNav" aria-expanded="false" aria-label="메뉴 열기">메뉴</button>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ───────── 히어로 ───────── -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">CHALJIN GAMES // OFFICIAL</p>
+        <h1 class="title" id="hero-title">나만의 <span class="accent">RPG</span></h1>
+        <p class="title-en">MY RPG // DOT HACK &amp; SLASH</p>
+        <p class="tagline"><span class="hl">무한한 파밍</span>과 <span class="hl">규제 없는 빌드의 자유도</span>를 가진 <span class="hl">도트형 핵앤슬래시</span></p>
+        <p class="hero-desc">
+          PC · 모바일 크로스플랫폼 핵앤슬래시<br>
+          Google Play 비공개 테스트 Alpha 0.1.0 심사 중<br>
+          Steam · App Store 출시 준비 중
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#prereg">사전예약 알림 신청 →</a>
+          <a class="btn btn-ghost" href="#game">게임 소개 보기</a>
+        </div>
+        <ul class="hero-status" aria-label="플랫폼 현황 요약">
+          <li><span class="dot dot--gold" aria-hidden="true"></span>Google Play · 비공개 테스트 심사중</li>
+          <li><span class="dot dot--cyan" aria-hidden="true"></span>Steam · 준비중</li>
+          <li><span class="dot dot--cyan" aria-hidden="true"></span>App Store · 준비중</li>
+        </ul>
+      </div>
+
+      <figure class="hero-art" style="margin:0">
+        <div class="hero-frame">
+          <span class="px-corner tl" aria-hidden="true"></span>
+          <span class="px-corner tr" aria-hidden="true"></span>
+          <span class="px-corner bl" aria-hidden="true"></span>
+          <span class="px-corner br" aria-hidden="true"></span>
+          <img src="assets/feature-1024x500.png" width="1024" height="500"
+               alt="나만의 RPG 키 아트 — 푸른 검을 든 기사가 지하 유적에서 몬스터 무리와 맞서는 장면"
+               fetchpriority="high" decoding="async">
+        </div>
+        <figcaption class="art-caption">
+          <span>KEY ART // MY RPG</span>
+          <span>CHALJIN GAMES</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ───────── 01 게임 소개 ───────── -->
+  <section class="section" id="game" aria-labelledby="game-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="sec-eyebrow">01 // GAME</p>
+        <h2 class="sec-title" id="game-title">무한한 파밍과<br>규제 없는 빌드의 자유도</h2>
+        <p class="sec-lead">
+          도트 그래픽으로 즐기는 핵앤슬래시<br>
+          끝없는 파밍 · 틀에 묶이지 않는 자유 빌드
+        </p>
+      </div>
+
+      <div class="feat-grid">
+        <article class="feat">
+          <span class="feat-no">01</span>
+          <h3>무한한 파밍</h3>
+          <p>끝이 정해져 있지 않은 파밍. 더 좋은 장비를 찾고, 모으고, 키우는 재미가 계속 이어집니다.</p>
+        </article>
+        <article class="feat">
+          <span class="feat-no">02</span>
+          <h3>규제 없는 빌드</h3>
+          <p>정해진 공식은 없습니다. 어떤 빌드로 싸울지 플레이어가 직접 정하는 자유도가 핵심입니다.</p>
+        </article>
+        <article class="feat">
+          <span class="feat-no">03</span>
+          <h3>도트형 핵앤슬래시</h3>
+          <p>픽셀 그래픽으로 표현한 핵앤슬래시 장르의 액션 게임입니다.</p>
+        </article>
+        <article class="feat">
+          <span class="feat-no">04</span>
+          <h3>크로스플랫폼</h3>
+          <p>Android, iOS, Steam(PC)에서 만나는 크로스플랫폼 게임으로 준비 중입니다.</p>
+        </article>
+      </div>
+
+      <dl class="spec" aria-label="게임 정보 요약">
+        <div class="spec-item"><dt>제목</dt><dd>나만의 RPG</dd></div>
+        <div class="spec-item"><dt>장르</dt><dd>도트형 핵앤슬래시</dd></div>
+        <div class="spec-item"><dt>플랫폼</dt><dd>Android · iOS · PC(Steam)</dd></div>
+        <div class="spec-item"><dt>패키지 ID</dt><dd class="code">com.chaljingames.myrpg</dd></div>
+        <div class="spec-item"><dt>이용 등급</dt><dd>15세 이용가</dd></div>
+        <div class="spec-item"><dt>PvP</dt><dd>없음</dd></div>
+        <div class="spec-item"><dt>개발</dt><dd>찰진게임즈 (대표 강재욱)</dd></div>
+        <div class="spec-item"><dt>현재 상태</dt><dd>Google Play 비공개 테스트 심사중</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ───────── 02 플랫폼 현황 ───────── -->
+  <section class="section" id="platforms" aria-labelledby="platforms-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="sec-eyebrow">02 // PLATFORMS</p>
+        <h2 class="sec-title" id="platforms-title">플랫폼별 진행 현황</h2>
+        <p class="sec-lead">
+          Android · PC(Steam) · iOS 동시 준비 중<br>
+          스토어가 열리면 아래 버튼이 바로 연결됩니다.
+        </p>
+      </div>
+
+      <div class="plat-grid">
+        <!-- Google Play -->
+        <article class="plat">
+          <div class="plat-top">
+            <span class="plat-glyph" aria-hidden="true">AND</span>
+            <div>
+              <h3>Google Play</h3>
+              <p class="plat-sub">Android</p>
+            </div>
+          </div>
+          <span class="badge badge-review">비공개 테스트 심사중</span>
+          <p>Alpha 0.1.0 심사 중<br>승인 후 비공개 테스트 오픈 예정</p>
+          <p class="plat-meta">버전 Alpha 0.1.0 · 트랙 비공개 테스트</p>
+          <button type="button" class="btn btn-ghost btn-store" data-link="googlePlay" data-ready="false" aria-disabled="true"
+                  data-toast="Google Play 페이지는 아직 열리지 않았어요. 비공개 테스트 Alpha 0.1.0을 심사 중이며, 출시되면 이 버튼으로 연결됩니다.">
+            <span class="lbl-off">심사중 · 페이지 준비 중</span>
+            <span class="lbl-on">Google Play에서 보기 →</span>
+          </button>
+        </article>
+
+        <!-- Steam -->
+        <article class="plat">
+          <div class="plat-top">
+            <span class="plat-glyph" aria-hidden="true">PC</span>
+            <div>
+              <h3>Steam</h3>
+              <p class="plat-sub">PC</p>
+            </div>
+          </div>
+          <span class="badge badge-soon">출시 준비중</span>
+          <p>PC(Steam) 출시 준비 중<br>상점 페이지 오픈 시 바로 연결</p>
+          <p class="plat-meta">플랫폼 PC · Steam</p>
+          <button type="button" class="btn btn-ghost btn-store" data-link="steam" data-ready="false" aria-disabled="true"
+                  data-toast="Steam 페이지는 아직 준비 중입니다. 출시가 가까워지면 이 버튼으로 연결됩니다.">
+            <span class="lbl-off">준비중 · 페이지 준비 중</span>
+            <span class="lbl-on">Steam에서 보기 →</span>
+          </button>
+        </article>
+
+        <!-- App Store -->
+        <article class="plat">
+          <div class="plat-top">
+            <span class="plat-glyph" aria-hidden="true">iOS</span>
+            <div>
+              <h3>App Store</h3>
+              <p class="plat-sub">iOS</p>
+            </div>
+          </div>
+          <span class="badge badge-soon">출시 준비중</span>
+          <p>iOS(App Store) 출시 준비 중<br>스토어 오픈 시 바로 연결</p>
+          <p class="plat-meta">플랫폼 iOS · App Store</p>
+          <button type="button" class="btn btn-ghost btn-store" data-link="appStore" data-ready="false" aria-disabled="true"
+                  data-toast="App Store 페이지는 아직 준비 중입니다. 출시가 가까워지면 이 버튼으로 연결됩니다.">
+            <span class="lbl-off">준비중 · 페이지 준비 중</span>
+            <span class="lbl-on">App Store에서 보기 →</span>
+          </button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── 03 사전예약 ───────── -->
+  <section class="section" id="prereg" aria-labelledby="prereg-title">
+    <div class="wrap">
+      <div class="prereg">
+        <span class="px-corner tl" aria-hidden="true"></span>
+        <span class="px-corner tr" aria-hidden="true"></span>
+        <span class="px-corner bl" aria-hidden="true"></span>
+        <span class="px-corner br" aria-hidden="true"></span>
+
+        <div>
+          <p class="sec-eyebrow">03 // PRE-REGISTER</p>
+          <h2 class="sec-title" id="prereg-title">사전예약 · 출시 알림</h2>
+          <p class="prereg-summary">
+            각 플랫폼별 정식 오픈 시 가장 먼저 알려드립니다.<br>
+            진행 플랫폼 : <strong>Google Play / Steam / App Store</strong><br>
+            이메일 알림 신청 가능<br>
+            네이버 게임 라운지 개설 준비 중
+          </p>
+          <ol class="steps">
+            <li>아래 <strong>이메일로 알림 신청</strong> 버튼을 누르면 메일 앱이 열립니다.</li>
+            <li>알림 받을 플랫폼(Android / iOS / PC)을 적어 보내주세요.</li>
+            <li>출시·테스트 소식이 준비되면 가장 먼저 알려드립니다.</li>
+          </ol>
+        </div>
+
+        <div class="prereg-actions">
+          <a class="btn btn-primary btn-wide" data-mailto
+             data-subject="[나만의 RPG] 출시 알림 신청"
+             data-body="안녕하세요, '나만의 RPG' 출시 알림을 신청합니다.&#10;&#10;알림 받을 플랫폼 (남겨주세요): Android / iOS / PC&#10;&#10;감사합니다."
+             href="mailto:ahemsansdml123@gmail.com?subject=%5B%EB%82%98%EB%A7%8C%EC%9D%98%20RPG%5D%20%EC%B6%9C%EC%8B%9C%20%EC%95%8C%EB%A6%BC%20%EC%8B%A0%EC%B2%AD&amp;body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20%27%EB%82%98%EB%A7%8C%EC%9D%98%20RPG%27%20%EC%B6%9C%EC%8B%9C%20%EC%95%8C%EB%A6%BC%EC%9D%84%20%EC%8B%A0%EC%B2%AD%ED%95%A9%EB%8B%88%EB%8B%A4.%0A%0A%EC%95%8C%EB%A6%BC%20%EB%B0%9B%EC%9D%84%20%ED%94%8C%EB%9E%AB%ED%8F%BC%20%28%EB%82%A8%EA%B2%A8%EC%A3%BC%EC%84%B8%EC%9A%94%29%3A%20Android%20%2F%20iOS%20%2F%20PC%0A%0A%EA%B0%90%EC%82%AC%ED%95%A9%EB%8B%88%EB%8B%A4.">
+            이메일로 알림 신청 →
+          </a>
+          <button type="button" class="btn btn-ghost btn-wide" data-link="naver" data-ready="false" aria-disabled="true"
+                  data-toast="네이버 게임 라운지는 아직 준비 중입니다. 개설되면 이 버튼으로 바로 연결됩니다.">
+            <span class="lbl-off">네이버 게임 라운지 · 준비 중</span>
+            <span class="lbl-on">네이버 게임 라운지 →</span>
+          </button>
+          <p class="prereg-note">개인정보 처리에 관한 내용은 <a href="https://monumental-phoenix-555968.netlify.app/" data-link="privacy" target="_blank" rel="noopener noreferrer" style="color:var(--gold-2)">개인정보처리방침</a>에서 확인하실 수 있습니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── 04 스튜디오 · 문의 ───────── -->
+  <section class="section" id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="sec-eyebrow">04 // STUDIO</p>
+        <h2 class="sec-title" id="about-title">만드는 곳, 찰진게임즈</h2>
+        <p class="sec-lead">게임에 관한 문의는 아래 이메일로 보내주세요.</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="card">
+          <h3>찰진게임즈</h3>
+          <p class="card-en">CHALJIN GAMES</p>
+          <ul class="studio-list">
+            <li><span class="k">대표</span><span class="v">강재욱</span></li>
+            <!-- 사업자등록번호: 홈택스 신청 완료(발급 진행 중). 발급되면 상단 SITE_CONFIG의 businessNo만 바꾸면 아래·푸터의 "발급 진행 중"이 실제 번호로 바뀝니다. -->
+            <li><span class="k">사업자등록번호</span><span class="v" data-config="businessNo">발급 진행 중</span></li>
+            <li><span class="k">문의 이메일</span><span class="v"><a href="mailto:ahemsansdml123@gmail.com" data-mailto>ahemsansdml123@gmail.com</a></span></li>
+            <li><span class="k">대표작</span><span class="v">나만의 RPG <span class="mono">(com.chaljingames.myrpg)</span></span></li>
+            <li><span class="k">플랫폼</span><span class="v">Android · iOS · PC(Steam)</span></li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>약관 · 개인정보</h3>
+          <p class="card-en">PRIVACY &amp; ACCOUNT</p>
+          <p>개인정보처리방침 · 계정 및 데이터 삭제 안내<br>아래 링크에서 바로 확인하실 수 있습니다.</p>
+          <a class="legal-link" href="https://monumental-phoenix-555968.netlify.app/" data-link="privacy" target="_blank" rel="noopener noreferrer">
+            <span>
+              <strong>개인정보처리방침</strong>
+              <small>나만의 RPG 서비스 개인정보 처리 안내</small>
+            </span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="legal-link" href="https://monumental-phoenix-555968.netlify.app/#account-deletion" data-link="deletion" target="_blank" rel="noopener noreferrer">
+            <span>
+              <strong>계정 및 데이터 삭제 안내</strong>
+              <small>계정 삭제 요청 방법</small>
+            </span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ───────── 푸터 ───────── -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <a class="footer-brand" href="#top">
+        <img src="assets/icon-512.png" width="28" height="28" alt="">
+        찰진게임즈
+      </a>
+      <nav class="footer-links" aria-label="푸터 메뉴">
+        <a href="#game">게임 소개</a>
+        <a href="#platforms">플랫폼</a>
+        <a href="#prereg">사전예약</a>
+        <a href="#about">회사·문의</a>
+        <a href="https://monumental-phoenix-555968.netlify.app/" data-link="privacy" target="_blank" rel="noopener noreferrer">개인정보처리방침</a>
+        <a href="https://monumental-phoenix-555968.netlify.app/#account-deletion" data-link="deletion" target="_blank" rel="noopener noreferrer">계정 삭제</a>
+      </nav>
+    </div>
+    <div class="footer-meta">
+      <p style="margin:0">
+        © 2026 찰진게임즈 (Chaljin Games). 대표 강재욱<span class="sep">·</span>사업자등록번호 <span data-config="businessNo">발급 진행 중</span><span class="sep">·</span><a href="mailto:ahemsansdml123@gmail.com" data-mailto style="color:inherit">ahemsansdml123@gmail.com</a>
+      </p>
+      <p class="pixel" style="margin:0">CHALJIN GAMES // MY RPG</p>
+    </div>
+  </div>
+</footer>
+
+<!-- 안내 토스트 (네이버 게임 라운지 등 준비 중 버튼 클릭 시 표시) -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+  var CFG = window.SITE_CONFIG || {};
+
+  /* ── 토스트 ── */
+  var toastEl = document.getElementById("toast");
+  var toastTimer = null;
+  function showToast(msg) {
+    if (!toastEl || !msg) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function () { toastEl.classList.remove("show"); }, 3200);
+  }
+
+  /* ── CONFIG 링크 반영 (스토어·네이버 라운지·개인정보·계정 삭제) ── */
+  var LINK_MAP = {
+    naver: CFG.naverLoungeUrl,
+    googlePlay: CFG.googlePlayUrl,
+    steam: CFG.steamUrl,
+    appStore: CFG.appStoreUrl,
+    privacy: CFG.privacyUrl,
+    deletion: CFG.accountDeletionUrl
+  };
+  Array.prototype.forEach.call(document.querySelectorAll("[data-link]"), function (el) {
+    var key = el.getAttribute("data-link");
+    var url = LINK_MAP[key] || "";
+    if (url) {
+      el.setAttribute("data-ready", "true");
+      el.removeAttribute("aria-disabled");
+      if (el.tagName === "A") {
+        el.setAttribute("href", url);
+        el.setAttribute("target", "_blank");
+        el.setAttribute("rel", "noopener noreferrer");
+      }
+    } else {
+      el.setAttribute("data-ready", "false");
+      el.setAttribute("aria-disabled", "true");
+    }
+    el.addEventListener("click", function (e) {
+      if (!url) {
+        e.preventDefault();
+        showToast(el.getAttribute("data-toast") || "아직 준비 중입니다.");
+        return;
+      }
+      if (el.tagName === "BUTTON") {
+        window.open(url, "_blank", "noopener,noreferrer");
+      }
+    });
+  });
+
+  /* ── mailto 링크 (이메일 주소·제목·본문을 CONFIG에서 생성) ── */
+  var EMAIL = CFG.email || "ahemsansdml123@gmail.com";
+  Array.prototype.forEach.call(document.querySelectorAll("[data-mailto]"), function (el) {
+    var subject = el.getAttribute("data-subject");
+    var body = el.getAttribute("data-body");
+    var href = "mailto:" + EMAIL;
+    var params = [];
+    if (subject) params.push("subject=" + encodeURIComponent(subject));
+    if (body) params.push("body=" + encodeURIComponent(body));
+    if (params.length) href += "?" + params.join("&");
+    el.setAttribute("href", href);
+  });
+
+  /* ── 사업자등록번호 등 CONFIG 텍스트 ── */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-config="businessNo"]'), function (el) {
+    if (CFG.businessNo) el.textContent = CFG.businessNo;
+  });
+
+  /* ── 모바일 메뉴 ── */
+  var toggle = document.getElementById("navToggle");
+  var nav = document.getElementById("siteNav");
+  if (toggle && nav) {
+    var closeNav = function () {
+      nav.classList.remove("open");
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.setAttribute("aria-label", "메뉴 열기");
+      toggle.textContent = "메뉴";
+    };
+    toggle.addEventListener("click", function () {
+      var open = nav.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      toggle.setAttribute("aria-label", open ? "메뉴 닫기" : "메뉴 열기");
+      toggle.textContent = open ? "닫기" : "메뉴";
+    });
+    Array.prototype.forEach.call(nav.querySelectorAll("a"), function (a) {
+      a.addEventListener("click", closeNav);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeNav();
+    });
+  }
+})();
+</script>
+</body>
+</html>

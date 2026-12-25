@@ -1,0 +1,1 @@
+# app-ads.txt — Google AdMob 연동 시 AdMob 콘솔에서 발급받은 게시자 ID로 아래 형식의 실제 줄로 교체할 것 (예: google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0) — 실제 ID가 정해지기 전에는 이 주석 한 줄만 두면 됩니다.
