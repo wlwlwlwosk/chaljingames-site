@@ -10,6 +10,8 @@
    · 구글플레이·스팀·앱스토어 페이지가 열리면 googlePlayUrl / steamUrl / appStoreUrl 에 주소를 넣으세요.
    · 사업자등록번호가 발급되면 businessNo 의 "발급 진행 중"을 실제 번호로 바꾸세요.
    · 문의 이메일·개인정보처리방침·계정 삭제 링크도 같은 블록에서 바꿀 수 있습니다.
+   · 히어로 빌드 영상 스위처(1~5): builds 배열의 title(한 줄 문구)과 videoUrl 만 바꾸면 됩니다.
+     videoUrl 이 비어 있으면 준비 중 화면, .mp4/.webm 주소면 자동 재생 <video>, YouTube 링크면 자동 임베드로 표시됩니다.
    (아래 <script id="site-config"> 안이 유일한 수정 위치이며, HTML 본문은 손대지 않아도 됩니다.)
    ═══════════════════════════════════════════════════════════════════════════
 -->
@@ -23,7 +25,15 @@
     email: "ahemsansdml123@gmail.com",
     businessNo: "발급 진행 중",  // 사업자등록번호 발급 후 실제 번호로 교체 (예: "123-45-67890")
     privacyUrl: "https://monumental-phoenix-555968.netlify.app/",
-    accountDeletionUrl: "https://monumental-phoenix-555968.netlify.app/#account-deletion"
+    accountDeletionUrl: "https://monumental-phoenix-555968.netlify.app/#account-deletion",
+    // 히어로 오른쪽 빌드 영상 스위처 (1~5번). title = 선택 시 표시되는 한 줄 문구, videoUrl = 영상 주소(비어 있으면 준비 중 화면)
+    builds: [
+      { id: 1, title: "범위와 이속을 끌어올린 회오리 베기 세팅", videoUrl: "", poster: "assets/feature-1024x500.png", isSample: true },
+      { id: 2, title: "빌드 2 소개 준비 중", videoUrl: "", poster: "assets/feature-1024x500.png", isSample: false },
+      { id: 3, title: "빌드 3 소개 준비 중", videoUrl: "", poster: "assets/feature-1024x500.png", isSample: false },
+      { id: 4, title: "빌드 4 소개 준비 중", videoUrl: "", poster: "assets/feature-1024x500.png", isSample: false },
+      { id: 5, title: "빌드 5 소개 준비 중", videoUrl: "", poster: "assets/feature-1024x500.png", isSample: false }
+    ]
   };
 </script>
 <title>찰진게임즈 — 나만의 RPG | 공식 홈페이지</title>
@@ -175,13 +185,77 @@ main,.site-footer{position:relative; z-index:1}
   border:2px solid var(--line-2); background:var(--panel);
   box-shadow:8px 8px 0 rgba(0,0,0,.5);
 }
-.hero-frame img{width:100%; height:auto; aspect-ratio:1024 / 500; object-fit:cover; border:1px solid #000}
 .px-corner{position:absolute; width:12px; height:12px; background:var(--gold); z-index:2; pointer-events:none}
 .px-corner.tl{top:-5px; left:-5px}
 .px-corner.tr{top:-5px; right:-5px}
 .px-corner.bl{bottom:-5px; left:-5px}
 .px-corner.br{bottom:-5px; right:-5px}
 .art-caption{display:flex; justify-content:space-between; gap:10px; margin-top:14px; font-family:var(--font-pixel); font-size:8px; letter-spacing:.08em; color:var(--faint); line-height:1.6}
+
+/* ───────── 히어로 빌드 영상 스위처 ───────── */
+.build-switcher{min-width:0}
+.build-bar{display:flex; align-items:center; gap:12px; margin-bottom:10px; min-width:0}
+.build-tabs{display:flex; gap:6px; flex:none}
+.build-tab{
+  -webkit-appearance:none; appearance:none;
+  display:inline-flex; align-items:center; justify-content:center;
+  min-width:40px; height:40px; padding:0 8px; border-radius:0;
+  font-family:var(--font-pixel); font-size:12px; line-height:1; letter-spacing:.02em;
+  color:var(--muted); background:#0c1119; border:2px solid var(--line-2);
+  cursor:pointer; user-select:none; box-shadow:3px 3px 0 var(--shadow);
+  transition:transform .08s ease, box-shadow .08s ease, background .15s ease, border-color .15s ease, color .15s ease;
+}
+.build-tab:hover{border-color:var(--gold); color:var(--gold-2)}
+.build-tab:active{transform:translate(2px,2px); box-shadow:1px 1px 0 var(--shadow)}
+.build-tab:focus-visible{outline:3px solid var(--cyan); outline-offset:2px}
+.build-tab[aria-selected="true"]{background:var(--gold); color:#1a1205; border-color:var(--gold-2)}
+.build-tab[aria-selected="true"]:hover{background:var(--gold-2); color:#1a1205}
+.build-now{
+  flex:1 1 auto; min-width:0; min-height:40px; margin:0;
+  display:flex; align-items:center; gap:8px;
+  padding-left:12px; border-left:2px solid var(--line);
+  font-size:14px; line-height:1.5;
+}
+.build-now-no{
+  flex:none; padding:5px 6px; line-height:1;
+  font-family:var(--font-pixel); font-size:9px; letter-spacing:.04em;
+  color:var(--gold); background:#0c1119; border:1px solid var(--line-2);
+}
+.build-now-title{min-width:0; font-weight:700; color:var(--text); letter-spacing:-.01em; overflow-wrap:anywhere}
+.build-frame{padding:8px}
+.build-stage{
+  position:relative; aspect-ratio:16 / 9; overflow:hidden;
+  background:#0b0f17; border:1px solid #000;
+}
+.build-stage:focus-visible{outline:3px solid var(--cyan); outline-offset:2px}
+.build-media{
+  position:absolute; inset:0; display:block; width:100%; height:100%;
+  object-fit:cover; border:0;
+}
+.build-stage > .build-media,
+.build-stage > .build-empty{animation:buildFade .22s ease}
+@keyframes buildFade{from{opacity:0} to{opacity:1}}
+.build-media.is-dim{filter:brightness(.32) saturate(.65)}
+.build-badge{
+  position:absolute; right:12px; bottom:12px; z-index:1;
+  padding:4px 9px; border:1px solid var(--gold-2);
+  font-size:12px; font-weight:700; line-height:1.4; letter-spacing:.01em;
+  color:#1a1205; background:var(--gold); box-shadow:2px 2px 0 rgba(0,0,0,.55);
+}
+.build-empty{
+  position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;
+  padding:16px; text-align:center;
+  background:linear-gradient(180deg, rgba(10,13,19,.2) 0%, rgba(10,13,19,.55) 100%);
+}
+.build-empty-no{
+  font-family:var(--font-pixel); font-size:clamp(22px,4.2vw,38px); line-height:1; letter-spacing:.06em;
+  color:var(--gold-2); text-shadow:3px 3px 0 rgba(0,0,0,.55);
+}
+.build-empty-label{
+  padding:5px 10px; border:1px solid var(--line-2);
+  font-size:13px; font-weight:700; line-height:1.4; letter-spacing:.04em;
+  color:var(--muted); background:rgba(12,17,25,.82);
+}
 
 /* ───────── 섹션 공통 ───────── */
 .section{padding:72px 0; border-top:1px solid rgba(42,51,69,.6)}
@@ -364,6 +438,11 @@ main,.site-footer{position:relative; z-index:1}
   .spec-item{padding:12px}
   .spec-item dd{font-size:13.5px}
   .footer-meta{flex-direction:column}
+  .build-bar{flex-direction:column; align-items:stretch; gap:8px}
+  .build-tabs{width:100%}
+  .build-tab{flex:1 1 0; min-width:0; height:42px}
+  .build-now{border-left:0; padding-left:0; min-height:0; font-size:13.5px; align-items:flex-start}
+  .build-badge{right:8px; bottom:8px; padding:3px 7px; font-size:11px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -421,17 +500,24 @@ main,.site-footer{position:relative; z-index:1}
       </div>
 
       <figure class="hero-art" style="margin:0">
-        <div class="hero-frame">
-          <span class="px-corner tl" aria-hidden="true"></span>
-          <span class="px-corner tr" aria-hidden="true"></span>
-          <span class="px-corner bl" aria-hidden="true"></span>
-          <span class="px-corner br" aria-hidden="true"></span>
-          <img src="assets/feature-1024x500.png" width="1024" height="500"
-               alt="나만의 RPG 키 아트 — 푸른 검을 든 기사가 지하 유적에서 몬스터 무리와 맞서는 장면"
-               fetchpriority="high" decoding="async">
+        <div class="build-switcher" id="buildSwitcher" data-active="1">
+          <div class="build-bar">
+            <div class="build-tabs" id="buildTabs" role="tablist" aria-label="빌드 영상 선택"></div>
+            <p class="build-now" id="buildNow" aria-live="polite">
+              <span class="build-now-no" id="buildNowNo">01</span>
+              <span class="build-now-title" id="buildNowTitle"></span>
+            </p>
+          </div>
+          <div class="hero-frame build-frame">
+            <span class="px-corner tl" aria-hidden="true"></span>
+            <span class="px-corner tr" aria-hidden="true"></span>
+            <span class="px-corner bl" aria-hidden="true"></span>
+            <span class="px-corner br" aria-hidden="true"></span>
+            <div class="build-stage" id="buildStage" role="tabpanel" aria-labelledby="build-tab-1" tabindex="0"></div>
+          </div>
         </div>
         <figcaption class="art-caption">
-          <span>KEY ART // MY RPG</span>
+          <span>BUILD SHOWCASE // MY RPG</span>
           <span>CHALJIN GAMES</span>
         </figcaption>
       </figure>
@@ -747,6 +833,159 @@ main,.site-footer{position:relative; z-index:1}
   Array.prototype.forEach.call(document.querySelectorAll('[data-config="businessNo"]'), function (el) {
     if (CFG.businessNo) el.textContent = CFG.businessNo;
   });
+
+  /* ── 히어로 빌드 영상 스위처 (SITE_CONFIG.builds 1~5) ── */
+  (function () {
+    var builds = (CFG.builds && CFG.builds.length) ? CFG.builds.slice(0, 5) : [];
+    var switcher = document.getElementById("buildSwitcher");
+    var tabsEl = document.getElementById("buildTabs");
+    var stageEl = document.getElementById("buildStage");
+    var nowNoEl = document.getElementById("buildNowNo");
+    var nowTitleEl = document.getElementById("buildNowTitle");
+    if (!switcher || !tabsEl || !stageEl || !builds.length) return;
+
+    var DEFAULT_POSTER = "assets/feature-1024x500.png";
+    var tabs = [];
+    var activeIndex = 0;
+
+    function pad2(n) { return (n < 10 ? "0" : "") + n; }
+    function posterOf(b) { return b.poster || DEFAULT_POSTER; }
+    function youtubeId(url) {
+      var m = String(url).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([A-Za-z0-9_-]{11})/);
+      return m ? m[1] : "";
+    }
+    function videoType(url) {
+      var ext = (url.split("#")[0].split("?")[0].match(/\.([A-Za-z0-9]+)$/) || [])[1];
+      ext = ext ? ext.toLowerCase() : "";
+      if (ext === "webm") return "video/webm";
+      if (ext === "ogv" || ext === "ogg") return "video/ogg";
+      return "video/mp4";
+    }
+
+    function renderMedia(b, index) {
+      var url = String(b.videoUrl || "").replace(/^\s+|\s+$/g, "");
+      var title = b.title || ("빌드 " + b.id + " 소개 준비 중");
+      var frag = document.createDocumentFragment();
+
+      if (url) {
+        var yt = youtubeId(url);
+        if (yt) {
+          var iframe = document.createElement("iframe");
+          iframe.className = "build-media";
+          iframe.src = "https://www.youtube.com/embed/" + yt + "?rel=0";
+          iframe.title = "나만의 RPG 빌드 " + b.id + " — " + title;
+          iframe.setAttribute("loading", "lazy");
+          iframe.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
+          iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+          iframe.setAttribute("allowfullscreen", "");
+          frag.appendChild(iframe);
+          return frag;
+        }
+        var video = document.createElement("video");
+        video.className = "build-media";
+        video.autoplay = true;
+        video.muted = true;
+        video.loop = true;
+        video.controls = true;
+        video.playsInline = true;
+        video.preload = "metadata";
+        video.poster = posterOf(b);
+        video.setAttribute("playsinline", "");
+        video.setAttribute("muted", "");
+        video.setAttribute("aria-label", "나만의 RPG 빌드 " + b.id + " — " + title);
+        var source = document.createElement("source");
+        source.src = url;
+        source.type = videoType(url);
+        video.appendChild(source);
+        video.appendChild(document.createTextNode("브라우저가 이 영상을 재생할 수 없습니다."));
+        frag.appendChild(video);
+        return frag;
+      }
+
+      var img = document.createElement("img");
+      img.src = posterOf(b);
+      img.decoding = "async";
+
+      if (b.isSample || index === 0) {
+        img.className = "build-media";
+        img.alt = b.alt || ("나만의 RPG 빌드 " + b.id + " — " + title);
+        if (index === 0) img.setAttribute("fetchpriority", "high");
+        frag.appendChild(img);
+        var badge = document.createElement("span");
+        badge.className = "build-badge";
+        badge.textContent = "예시 · 영상 준비 중";
+        frag.appendChild(badge);
+        return frag;
+      }
+
+      img.className = "build-media is-dim";
+      img.alt = "";
+      frag.appendChild(img);
+      var empty = document.createElement("div");
+      empty.className = "build-empty";
+      var no = document.createElement("span");
+      no.className = "build-empty-no";
+      no.setAttribute("aria-hidden", "true");
+      no.textContent = pad2(b.id);
+      var label = document.createElement("span");
+      label.className = "build-empty-label";
+      label.textContent = "영상 준비 중";
+      empty.appendChild(no);
+      empty.appendChild(label);
+      frag.appendChild(empty);
+      return frag;
+    }
+
+    function selectBuild(index, focusTab) {
+      index = ((index % builds.length) + builds.length) % builds.length;
+      activeIndex = index;
+      var b = builds[index];
+
+      Array.prototype.forEach.call(stageEl.querySelectorAll("video"), function (v) {
+        try { v.pause(); } catch (err) {}
+      });
+
+      tabs.forEach(function (tab, i) {
+        var on = i === index;
+        tab.setAttribute("aria-selected", on ? "true" : "false");
+        tab.setAttribute("tabindex", on ? "0" : "-1");
+      });
+      switcher.setAttribute("data-active", String(b.id));
+      nowNoEl.textContent = pad2(b.id);
+      nowTitleEl.textContent = b.title || ("빌드 " + b.id + " 소개 준비 중");
+      stageEl.setAttribute("aria-labelledby", "build-tab-" + b.id);
+      while (stageEl.firstChild) stageEl.removeChild(stageEl.firstChild);
+      stageEl.appendChild(renderMedia(b, index));
+      if (focusTab && tabs[index]) tabs[index].focus();
+    }
+
+    builds.forEach(function (b, i) {
+      var tab = document.createElement("button");
+      tab.type = "button";
+      tab.className = "build-tab";
+      tab.id = "build-tab-" + b.id;
+      tab.setAttribute("role", "tab");
+      tab.setAttribute("aria-controls", "buildStage");
+      tab.setAttribute("aria-label", b.id + "번 빌드" + (b.title ? " — " + b.title : ""));
+      tab.textContent = String(b.id);
+      tab.addEventListener("click", function () { selectBuild(i, false); });
+      tab.addEventListener("keydown", function (e) {
+        var next = null;
+        if (e.key === "ArrowRight") next = i + 1;
+        else if (e.key === "ArrowLeft") next = i - 1;
+        else if (e.key === "Home") next = 0;
+        else if (e.key === "End") next = builds.length - 1;
+        if (next !== null) {
+          e.preventDefault();
+          selectBuild(next, true);
+        }
+      });
+      tabsEl.appendChild(tab);
+      tabs.push(tab);
+    });
+
+    selectBuild(activeIndex, false);
+  })();
 
   /* ── 모바일 메뉴 ── */
   var toggle = document.getElementById("navToggle");
