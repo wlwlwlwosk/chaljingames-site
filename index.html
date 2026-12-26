@@ -160,7 +160,7 @@ main,.site-footer{position:relative; z-index:1}
 .hero{padding:56px 0 68px; position:relative; isolation:isolate; overflow:hidden}
 .hero::before{
   content:""; position:absolute; inset:0; z-index:-2;
-  background:#0a0d13 url("assets/hero-bg.jpg") center 20% / cover no-repeat;
+  background:#0a0d13 url("assets/hero-bg.jpg") center 11% / cover no-repeat;
 }
 .hero::after{
   content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
@@ -429,8 +429,8 @@ main,.site-footer{position:relative; z-index:1}
   .nav.open a{padding:13px 8px; font-size:16px; color:var(--text); border-bottom:1px solid rgba(255,255,255,.06); border-radius:0}
   .nav.open a:last-child{border-bottom:0}
   .hero{padding:36px 0 48px}
-  .hero::before{inset:0 0 auto 0; height:calc(48.83vw + 14px); background-size:100% auto; background-position:center top}
-  .hero::after{inset:0 0 auto 0; height:calc(48.83vw + 14px); background:linear-gradient(180deg, rgba(10,13,19,.66) 0%, rgba(10,13,19,.34) 28%, rgba(10,13,19,.52) 66%, #0a0d13 100%)}
+  .hero::before{inset:0 0 auto 0; height:300px; background-size:auto 140%; background-position:center bottom}
+  .hero::after{inset:0 0 auto 0; height:300px; background:linear-gradient(180deg, rgba(10,13,19,.78) 0%, rgba(10,13,19,.64) 24%, rgba(10,13,19,.58) 60%, rgba(10,13,19,.86) 88%, #0a0d13 100%)}
   .hero-grid{grid-template-columns:minmax(0,1fr); gap:32px}
   .hero-art{order:2}
   .section{padding:54px 0}
