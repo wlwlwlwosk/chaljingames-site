@@ -20,7 +20,7 @@
 <script id="site-config">
   window.SITE_CONFIG = {
     naverLoungeUrl: "",          // 네이버 게임 라운지 URL — 비어 있으면 "준비 중" 버튼(클릭 시 안내 토스트)
-    discordUrl: "",              // 디스코드 서버 초대 링크 — 비어 있으면 "준비 중" 버튼(클릭 시 안내 토스트)
+    discordUrl: "https://discord.gg/WMNAuKtTSy", // 디스코드 서버 영구 초대 링크 — 비어 있으면 "준비 중" 버튼(클릭 시 안내 토스트)
     googlePlayUrl: "",           // Google Play 스토어 URL — 비어 있으면 "심사중" 버튼
     steamUrl: "",                // Steam 상점 URL — 비어 있으면 "출시 준비중" 버튼
     appStoreUrl: "",             // App Store URL — 비어 있으면 "출시 준비중" 버튼
@@ -744,7 +744,7 @@ main,.site-footer{position:relative; z-index:1}
             네이버 게임 라운지 개설 준비 중
           </p>
           <ol class="steps">
-            <li>아래 <strong>이메일로 알림 신청</strong> 버튼을 누르면 메일 앱이 열립니다. (<strong>디스코드</strong> 버튼은 서버 오픈 시 연결됩니다.)</li>
+            <li>아래 <strong>이메일로 알림 신청</strong> 버튼을 누르면 메일 앱이 열립니다. <strong>디스코드 입장</strong> 버튼으로 디스코드 서버에 바로 참여할 수 있습니다.</li>
             <li>알림 받을 플랫폼(Android / iOS / PC)을 적어 보내주세요.</li>
             <li>출시·테스트 소식이 준비되면 가장 먼저 알려드립니다.</li>
           </ol>
@@ -757,11 +757,11 @@ main,.site-footer{position:relative; z-index:1}
              href="mailto:ahemsansdml123@gmail.com?subject=%5B%EB%82%98%EB%A7%8C%EC%9D%98%20RPG%5D%20%EC%B6%9C%EC%8B%9C%20%EC%95%8C%EB%A6%BC%20%EC%8B%A0%EC%B2%AD&amp;body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20%27%EB%82%98%EB%A7%8C%EC%9D%98%20RPG%27%20%EC%B6%9C%EC%8B%9C%20%EC%95%8C%EB%A6%BC%EC%9D%84%20%EC%8B%A0%EC%B2%AD%ED%95%A9%EB%8B%88%EB%8B%A4.%0A%0A%EC%95%8C%EB%A6%BC%20%EB%B0%9B%EC%9D%84%20%ED%94%8C%EB%9E%AB%ED%8F%BC%20%28%EB%82%A8%EA%B2%A8%EC%A3%BC%EC%84%B8%EC%9A%94%29%3A%20Android%20%2F%20iOS%20%2F%20PC%0A%0A%EA%B0%90%EC%82%AC%ED%95%A9%EB%8B%88%EB%8B%A4.">
             이메일로 알림 신청 →
           </a>
-          <button type="button" class="btn btn-ghost btn-wide" data-link="discord" data-ready="false" aria-disabled="true"
-                  data-toast="디스코드 서버는 곧 연결됩니다!">
+          <a class="btn btn-ghost btn-wide" href="https://discord.gg/WMNAuKtTSy" target="_blank" rel="noopener noreferrer"
+             data-link="discord" data-ready="true" data-toast="디스코드 서버는 곧 연결됩니다!">
             <span class="lbl-off">디스코드 · 준비 중</span>
             <span class="lbl-on">디스코드 입장 →</span>
-          </button>
+          </a>
           <button type="button" class="btn btn-ghost btn-wide" data-link="naver" data-ready="false" aria-disabled="true"
                   data-toast="네이버 게임 라운지는 아직 준비 중입니다. 개설되면 이 버튼으로 바로 연결됩니다.">
             <span class="lbl-off">네이버 게임 라운지 · 준비 중</span>
