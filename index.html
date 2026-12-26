@@ -8,7 +8,7 @@
    CONFIG — 나중에 바꿀 값은 전부 "바로 아래 <script>의 SITE_CONFIG" 한 곳에 모아 두었습니다.
    · 네이버 게임 라운지 URL이 발급되면  naverLoungeUrl  에만 주소를 넣으면 버튼이 자동 활성화됩니다.
    · 구글플레이·스팀·앱스토어 페이지가 열리면 googlePlayUrl / steamUrl / appStoreUrl 에 주소를 넣으세요.
-   · 사업자등록번호가 발급되면 businessNo 의 "발급 진행 중"을 실제 번호로 바꾸세요.
+   · 사업자등록번호는 아직 발급 전이라 숨겨 두었습니다. 발급되면 SITE_CONFIG.businessNo 에 번호를 넣고 #about 카드·푸터의 주석을 풀면 표시됩니다.
    · 문의 이메일·개인정보처리방침·계정 삭제 링크도 같은 블록에서 바꿀 수 있습니다.
    · 히어로 빌드 영상 스위처(1~5): builds 배열의 title(한 줄 문구)과 videoUrl 만 바꾸면 됩니다.
      videoUrl 이 비어 있으면 준비 중 화면, .mp4/.webm 주소면 자동 재생 <video>, YouTube 링크면 자동 임베드로 표시됩니다.
@@ -23,7 +23,9 @@
     steamUrl: "",                // Steam 상점 URL — 비어 있으면 "출시 준비중" 버튼
     appStoreUrl: "",             // App Store URL — 비어 있으면 "출시 준비중" 버튼
     email: "ahemsansdml123@gmail.com",
-    businessNo: "발급 진행 중",  // 사업자등록번호 발급 후 실제 번호로 교체 (예: "123-45-67890")
+    // 사업자등록번호: 아직 발급 전이라 비워 둠(화면에 표시 안 됨). 발급되면 아래 businessNo에 번호를 넣고 #about 카드·푸터의 주석을 풀면 됩니다.
+    businessNo: "",
+    // businessNo: "123-45-67890",  // ← 발급 후 예시 (발급 전 임시 표시로는 "발급 진행 중")
     privacyUrl: "https://monumental-phoenix-555968.netlify.app/",
     accountDeletionUrl: "https://monumental-phoenix-555968.netlify.app/#account-deletion",
     // 히어로 오른쪽 빌드 영상 스위처 (1~5번). title = 선택 시 표시되는 한 줄 문구, videoUrl = 영상 주소(비어 있으면 준비 중 화면)
@@ -37,14 +39,14 @@
   };
 </script>
 <title>찰진게임즈 — 나만의 RPG | 공식 홈페이지</title>
-<meta name="description" content="찰진게임즈의 도트형 핵앤슬래시 '나만의 RPG' 공식 홈페이지. 무한한 파밍과 규제 없는 빌드의 자유도를 가진 크로스플랫폼 게임. Google Play 비공개 테스트 Alpha 0.1.0 심사중, Steam·App Store 출시 준비중.">
+<meta name="description" content="찰진게임즈의 도트형 핵앤슬래시 '나만의 RPG' 공식 홈페이지. 무한한 파밍과 규제 없는 빌드의 자유도를 가진 크로스플랫폼 게임. Google Play 비공개 테스트중, Steam·App Store 출시 준비중.">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#0a0d13">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="찰진게임즈 (Chaljin Games)">
 <meta property="og:title" content="찰진게임즈 — 나만의 RPG | 공식 홈페이지">
-<meta property="og:description" content="무한한 파밍과 규제 없는 빌드의 자유도를 가진 도트형 핵앤슬래시. Google Play 비공개 테스트 Alpha 0.1.0 심사중, Steam·App Store 출시 준비중.">
+<meta property="og:description" content="무한한 파밍과 규제 없는 빌드의 자유도를 가진 도트형 핵앤슬래시. Google Play 비공개 테스트중, Steam·App Store 출시 준비중.">
 <meta property="og:image" content="assets/feature-1024x500.png">
 <link rel="icon" type="image/png" href="assets/favicon-64.png">
 <link rel="apple-touch-icon" href="assets/icon-512.png">
@@ -155,7 +157,17 @@ main,.site-footer{position:relative; z-index:1}
 .nav-toggle:focus-visible{outline:3px solid var(--cyan); outline-offset:2px}
 
 /* ───────── 히어로 ───────── */
-.hero{padding:56px 0 68px; position:relative}
+.hero{padding:56px 0 68px; position:relative; isolation:isolate; overflow:hidden}
+.hero::before{
+  content:""; position:absolute; inset:0; z-index:-2;
+  background:#0a0d13 url("assets/hero-bg.jpg") center 20% / cover no-repeat;
+}
+.hero::after{
+  content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background:
+    linear-gradient(180deg, rgba(10,13,19,.84) 0%, rgba(10,13,19,.40) 15%, rgba(10,13,19,.30) 58%, rgba(10,13,19,.82) 88%, #0a0d13 100%),
+    linear-gradient(90deg, rgba(10,13,19,.98) 0%, rgba(10,13,19,.94) 30%, rgba(10,13,19,.74) 46%, rgba(10,13,19,.30) 62%, rgba(10,13,19,.30) 78%, rgba(10,13,19,.62) 100%);
+}
 .hero-grid{display:grid; grid-template-columns:minmax(0,1.02fr) minmax(0,1.08fr); gap:44px; align-items:center}
 .eyebrow{
   display:inline-flex; align-items:center; gap:10px; margin:0 0 18px;
@@ -417,6 +429,8 @@ main,.site-footer{position:relative; z-index:1}
   .nav.open a{padding:13px 8px; font-size:16px; color:var(--text); border-bottom:1px solid rgba(255,255,255,.06); border-radius:0}
   .nav.open a:last-child{border-bottom:0}
   .hero{padding:36px 0 48px}
+  .hero::before{inset:0 0 auto 0; height:calc(48.83vw + 14px); background-size:100% auto; background-position:center top}
+  .hero::after{inset:0 0 auto 0; height:calc(48.83vw + 14px); background:linear-gradient(180deg, rgba(10,13,19,.66) 0%, rgba(10,13,19,.34) 28%, rgba(10,13,19,.52) 66%, #0a0d13 100%)}
   .hero-grid{grid-template-columns:minmax(0,1fr); gap:32px}
   .hero-art{order:2}
   .section{padding:54px 0}
@@ -485,7 +499,7 @@ main,.site-footer{position:relative; z-index:1}
         <p class="tagline"><span class="hl">무한한 파밍</span>과 <span class="hl">규제 없는 빌드의 자유도</span>를 가진 <span class="hl">도트형 핵앤슬래시</span></p>
         <p class="hero-desc">
           PC · 모바일 크로스플랫폼 핵앤슬래시<br>
-          Google Play 비공개 테스트 Alpha 0.1.0 심사 중<br>
+          Google Play 비공개 테스트중<br>
           Steam · App Store 출시 준비 중
         </p>
         <div class="hero-actions">
@@ -493,7 +507,7 @@ main,.site-footer{position:relative; z-index:1}
           <a class="btn btn-ghost" href="#game">게임 소개 보기</a>
         </div>
         <ul class="hero-status" aria-label="플랫폼 현황 요약">
-          <li><span class="dot dot--gold" aria-hidden="true"></span>Google Play · 비공개 테스트 심사중</li>
+          <li><span class="dot dot--gold" aria-hidden="true"></span>Google Play · 비공개 테스트중</li>
           <li><span class="dot dot--cyan" aria-hidden="true"></span>Steam · 준비중</li>
           <li><span class="dot dot--cyan" aria-hidden="true"></span>App Store · 준비중</li>
         </ul>
@@ -567,7 +581,7 @@ main,.site-footer{position:relative; z-index:1}
         <div class="spec-item"><dt>이용 등급</dt><dd>15세 이용가</dd></div>
         <div class="spec-item"><dt>PvP</dt><dd>없음</dd></div>
         <div class="spec-item"><dt>개발</dt><dd>찰진게임즈 (대표 강재욱)</dd></div>
-        <div class="spec-item"><dt>현재 상태</dt><dd>Google Play 비공개 테스트 심사중</dd></div>
+        <div class="spec-item"><dt>현재 상태</dt><dd>Google Play 비공개 테스트중</dd></div>
       </dl>
     </div>
   </section>
@@ -703,9 +717,10 @@ main,.site-footer{position:relative; z-index:1}
           <p class="card-en">CHALJIN GAMES</p>
           <ul class="studio-list">
             <li><span class="k">대표</span><span class="v">강재욱</span></li>
-            <!-- 사업자등록번호: 홈택스 신청 완료(발급 진행 중). 발급되면 상단 SITE_CONFIG의 businessNo만 바꾸면 아래·푸터의 "발급 진행 중"이 실제 번호로 바뀝니다. -->
-            <li><span class="k">사업자등록번호</span><span class="v" data-config="businessNo">발급 진행 중</span></li>
-            <li><span class="k">문의 이메일</span><span class="v"><a href="mailto:ahemsansdml123@gmail.com" data-mailto>ahemsansdml123@gmail.com</a></span></li>
+            <!-- 사업자등록번호: 아직 발급 전이라 칸을 숨겨 둠. 발급되면 아래 한 줄의 주석을 풀고 SITE_CONFIG.businessNo에 번호를 넣으세요.
+            <li><span class="k">사업자등록번호</span><span class="v" data-config="businessNo"></span></li>
+            -->
+            <li><span class="k">문의 이메일</span><span class="v"><a href="mailto:ahemsansdml123@gmail.com" data-mailto>ahemsansdml123<br>@gmail.com</a></span></li>
             <li><span class="k">대표작</span><span class="v">나만의 RPG <span class="mono">(com.chaljingames.myrpg)</span></span></li>
             <li><span class="k">플랫폼</span><span class="v">Android · iOS · PC(Steam)</span></li>
           </ul>
@@ -754,7 +769,7 @@ main,.site-footer{position:relative; z-index:1}
     </div>
     <div class="footer-meta">
       <p style="margin:0">
-        © 2026 찰진게임즈 (Chaljin Games). 대표 강재욱<span class="sep">·</span>사업자등록번호 <span data-config="businessNo">발급 진행 중</span><span class="sep">·</span><a href="mailto:ahemsansdml123@gmail.com" data-mailto style="color:inherit">ahemsansdml123@gmail.com</a>
+        © 2026 찰진게임즈 (Chaljin Games). 대표 강재욱<span class="sep">·</span><a href="mailto:ahemsansdml123@gmail.com" data-mailto style="color:inherit">ahemsansdml123@gmail.com</a>
       </p>
       <p class="pixel" style="margin:0">CHALJIN GAMES // MY RPG</p>
     </div>
