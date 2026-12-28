@@ -9,7 +9,7 @@
    · 네이버 게임 라운지 URL이 발급되면  naverLoungeUrl  에만 주소를 넣으면 버튼이 자동 활성화됩니다.
    · 디스코드 서버 초대 링크는  discordUrl  에 넣으면 사전예약 섹션의 디스코드 버튼이 자동 활성화됩니다.
    · 구글플레이·스팀·앱스토어 페이지가 열리면 googlePlayUrl / steamUrl / appStoreUrl 에 주소를 넣으세요.
-   · 사업자등록번호는 아직 발급 전이라 숨겨 두었습니다. 발급되면 SITE_CONFIG.businessNo 에 번호를 넣고 #about 카드·푸터의 주석을 풀면 표시됩니다.
+   · 사업자등록번호는 SITE_CONFIG.businessNo 값을 바꾸면 #about 카드·푸터에 함께 반영됩니다.
    · 문의 이메일·개인정보처리방침·계정 삭제 링크도 같은 블록에서 바꿀 수 있습니다.
    · 히어로 공식 홍보 영상(단일 고정): 히어로 섹션 #promoVideo 의 <video> 가 assets/promo-video.mp4 를 재생합니다.
      영상을 바꾸려면 assets/promo-video.mp4 · assets/promo-poster.jpg 파일을 교체하고, 제목은 #promoTitle 텍스트를 바꾸면 됩니다.
@@ -26,9 +26,7 @@
     steamUrl: "",                // Steam 상점 URL — 비어 있으면 "출시 준비중" 버튼
     appStoreUrl: "",             // App Store URL — 비어 있으면 "출시 준비중" 버튼
     email: "ahemsansdml123@gmail.com",
-    // 사업자등록번호: 아직 발급 전이라 비워 둠(화면에 표시 안 됨). 발급되면 아래 businessNo에 번호를 넣고 #about 카드·푸터의 주석을 풀면 됩니다.
-    businessNo: "",
-    // businessNo: "123-45-67890",  // ← 발급 후 예시 (발급 전 임시 표시로는 "발급 진행 중")
+    businessNo: "260-33-01929", // 사업자등록번호 (홈택스 발급 완료 반영)
     privacyUrl: "https://monumental-phoenix-555968.netlify.app/",
     accountDeletionUrl: "https://monumental-phoenix-555968.netlify.app/#account-deletion"
   };
@@ -739,9 +737,7 @@ main,.site-footer{position:relative; z-index:1}
           <p class="card-en">CHALJIN GAMES</p>
           <ul class="studio-list">
             <li><span class="k">대표</span><span class="v">강재욱</span></li>
-            <!-- 사업자등록번호: 아직 발급 전이라 칸을 숨겨 둠. 발급되면 아래 한 줄의 주석을 풀고 SITE_CONFIG.businessNo에 번호를 넣으세요.
-            <li><span class="k">사업자등록번호</span><span class="v" data-config="businessNo"></span></li>
-            -->
+            <li><span class="k">사업자등록번호</span><span class="v" data-config="businessNo">260-33-01929</span></li>
             <li><span class="k">문의 이메일</span><span class="v"><a href="mailto:ahemsansdml123@gmail.com" data-mailto>ahemsansdml123<br>@gmail.com</a></span></li>
             <li><span class="k">대표작</span><span class="v">나만의 RPG <span class="mono">(com.chaljingames.myrpg)</span></span></li>
             <li><span class="k">플랫폼</span><span class="v">Android · iOS · PC(Steam)</span></li>
@@ -792,7 +788,7 @@ main,.site-footer{position:relative; z-index:1}
     </div>
     <div class="footer-meta">
       <p style="margin:0">
-        © 2026 찰진게임즈 (Chaljin Games). 대표 강재욱<span class="sep">·</span><a href="mailto:ahemsansdml123@gmail.com" data-mailto style="color:inherit">ahemsansdml123@gmail.com</a>
+        © 2026 찰진게임즈 (Chaljin Games). 대표 강재욱<span class="sep">·</span>사업자등록번호 <span data-config="businessNo">260-33-01929</span><span class="sep">·</span><a href="mailto:ahemsansdml123@gmail.com" data-mailto style="color:inherit">ahemsansdml123@gmail.com</a>
       </p>
       <p class="pixel" style="margin:0">CHALJIN GAMES // MY RPG</p>
     </div>
