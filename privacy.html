@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>나만의 RPG 개인정보처리방침 및 계정 삭제 안내</title>
+<meta name="description" content="나만의 RPG의 개인정보처리방침과 계정 및 데이터 삭제 방법을 안내합니다. Google Play, Apple App Store, Steam 크로스플랫폼 서비스 기준입니다.">
+<meta name="robots" content="index, follow">
+<style>
+  :root{
+    --bg:#f4f6fb; --card:#ffffff; --text:#1f2937; --muted:#5b6472;
+    --line:#e3e7ee; --accent:#2457d6; --accent-soft:#eef3ff;
+    --danger:#b42318; --danger-soft:#fff4f2; --danger-line:#f3c4bd;
+    --ok:#0f6b46; --ok-soft:#eefaf4;
+    --warn-bg:#fff7e0; --warn-line:#f0d58c;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth; scroll-padding-top:76px}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Segoe UI",Roboto,sans-serif;
+    font-size:16px; line-height:1.78; word-break:keep-all; overflow-wrap:anywhere;
+  }
+  a{color:var(--accent); text-underline-offset:3px}
+  a:hover{text-decoration-thickness:2px}
+  .ph{font-weight:600; color:inherit}
+  .ph-fill{background:var(--warn-bg); border:1px solid var(--warn-line); border-radius:4px; padding:0 5px; font-weight:700; color:#8a5a00; white-space:nowrap}
+  .hero .changelog{margin-top:10px; font-size:12.5px; color:#c9d9ff; line-height:1.6}
+  .nav a.nav-active{background:var(--accent-soft); color:var(--accent)}
+
+  /* 상단 바 */
+  .topbar{position:sticky; top:0; z-index:50; background:rgba(255,255,255,.94); backdrop-filter:blur(8px); border-bottom:1px solid var(--line)}
+  .topbar-inner{max-width:920px; margin:0 auto; padding:10px 18px; display:flex; align-items:center; gap:12px; flex-wrap:wrap}
+  .brand{font-weight:800; letter-spacing:-.01em; margin-right:auto}
+  .brand small{display:block; font-weight:500; color:var(--muted); font-size:12px; letter-spacing:0}
+  .nav{display:flex; gap:6px; flex-wrap:wrap}
+  .nav a{font-size:13.5px; font-weight:600; text-decoration:none; padding:6px 10px; border-radius:8px; color:#374151}
+  .nav a:hover{background:var(--accent-soft); color:var(--accent)}
+  .nav a.nav-danger{color:var(--danger); background:var(--danger-soft); border:1px solid var(--danger-line)}
+  .nav a.nav-danger:hover{background:#ffe7e3; color:var(--danger)}
+
+  .wrap{max-width:920px; margin:0 auto; padding:22px 18px 72px}
+  .hero{background:linear-gradient(135deg,#1f3f9e 0%,#2f6bda 100%); color:#fff; border-radius:16px; padding:26px 24px; margin:8px 0 18px}
+  .hero h1{margin:0 0 6px; font-size:clamp(22px,4vw,30px); line-height:1.3; letter-spacing:-.02em}
+  .hero p{margin:0; color:#dbe6ff; font-size:14.5px}
+  .hero .meta{display:flex; gap:8px; flex-wrap:wrap; margin-top:14px}
+  .hero .meta span{background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.25); border-radius:999px; padding:3px 11px; font-size:12.5px}
+
+  /* 삭제 요청 바로가기 */
+  .quick{display:flex; gap:14px; align-items:center; flex-wrap:wrap; background:var(--danger-soft); border:1.5px solid var(--danger-line); border-radius:14px; padding:16px 18px; margin:0 0 22px}
+  .quick .q-ico{font-size:26px; line-height:1}
+  .quick .q-txt{flex:1 1 260px; min-width:200px}
+  .quick strong{display:block; color:var(--danger); font-size:16.5px}
+  .quick span{font-size:13.5px; color:#6b3a34}
+  .btn{display:inline-block; text-decoration:none; font-weight:700; font-size:14.5px; padding:10px 16px; border-radius:10px; background:var(--danger); color:#fff; white-space:nowrap}
+  .btn:hover{background:#8f1c13}
+  .btn-outline{background:#fff; color:var(--accent); border:1.5px solid var(--accent)}
+  .btn-outline:hover{background:var(--accent-soft)}
+
+  section.card{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:24px 24px 8px; margin:0 0 20px; box-shadow:0 1px 2px rgba(16,24,40,.04)}
+  section.card > h2{margin:0 0 4px; font-size:21px; letter-spacing:-.02em; padding-bottom:12px; border-bottom:2px solid var(--accent-soft)}
+  section.card > h2 .no{color:var(--accent); margin-right:8px}
+  h3{font-size:16.5px; margin:22px 0 8px; letter-spacing:-.01em}
+  h4{font-size:15px; margin:16px 0 6px}
+  p{margin:8px 0}
+  ul,ol{margin:8px 0; padding-left:1.35em}
+  li{margin:4px 0}
+  small, .small{font-size:13px; color:var(--muted)}
+
+  .notice{border-radius:12px; padding:13px 16px; margin:12px 0 16px; font-size:14.5px; border:1px solid var(--warn-line); background:var(--warn-bg)}
+  .notice.info{border-color:#c7d7f7; background:var(--accent-soft)}
+  .notice.ok{border-color:#bde5d0; background:var(--ok-soft)}
+  .notice.danger{border-color:var(--danger-line); background:var(--danger-soft)}
+
+  .table-wrap{overflow-x:auto; margin:10px 0 16px; -webkit-overflow-scrolling:touch; border:1px solid var(--line); border-radius:12px}
+  table{border-collapse:collapse; width:100%; min-width:560px; font-size:13.8px; line-height:1.6}
+  th,td{padding:9px 11px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top}
+  thead th{background:#f8f9fc; font-weight:700; color:#374151; white-space:nowrap}
+  tbody tr:last-child td{border-bottom:0}
+  td.c, th.c{text-align:center; white-space:nowrap}
+  .nowrap{white-space:nowrap}
+  .yes{color:var(--ok); font-weight:700}
+  .no{color:var(--muted); font-weight:600}
+
+  .steps{counter-reset:step; list-style:none; padding:0; margin:12px 0 16px}
+  .steps > li{position:relative; padding:0 0 14px 42px; margin:0}
+  .steps > li::before{counter-increment:step; content:counter(step); position:absolute; left:0; top:1px; width:28px; height:28px; border-radius:50%; background:var(--accent); color:#fff; font-weight:800; font-size:13px; display:flex; align-items:center; justify-content:center}
+  .steps.danger > li::before{background:var(--danger)}
+  .steps > li b{display:block; margin-bottom:1px}
+
+  .path{background:#0f172a; color:#e2e8f0; border-radius:10px; padding:11px 14px; font-size:14px; margin:8px 0 12px; overflow-x:auto; white-space:nowrap}
+  .path b{color:#fff}
+  .path .arrow{color:#7dd3fc; margin:0 6px}
+  .template{background:#f8fafc; border:1px dashed #cbd5e1; border-radius:10px; padding:13px 15px; font-size:13.8px; white-space:pre-wrap; margin:10px 0 14px}
+
+  footer{color:var(--muted); font-size:13.2px; margin-top:26px; padding-top:18px; border-top:1px solid var(--line)}
+  footer .biz{display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:4px 18px; margin:8px 0 12px}
+  footer .biz div b{color:#374151; font-weight:600}
+  .en h2{border-bottom-color:#e0e7ff}
+  .en p, .en li{font-size:14.3px}
+
+  .to-top{position:fixed; right:16px; bottom:16px; width:44px; height:44px; border-radius:50%; background:#1f2937; color:#fff; text-decoration:none; display:flex; align-items:center; justify-content:center; font-size:18px; opacity:.85; box-shadow:0 4px 12px rgba(0,0,0,.18)}
+  .to-top:hover{opacity:1}
+
+  @media (max-width:640px){
+    body{font-size:15px; line-height:1.75}
+    .wrap{padding:14px 12px 64px}
+    .hero{padding:20px 18px; border-radius:14px}
+    section.card{padding:18px 16px 4px; border-radius:14px}
+    section.card > h2{font-size:19px}
+    .topbar-inner{padding:8px 12px}
+    .nav a{font-size:12.5px; padding:5px 8px}
+    .quick{padding:14px}
+    .btn{width:100%; text-align:center}
+  }
+  @media print{
+    body{background:#fff; font-size:11pt}
+    .topbar,.quick .btn,.to-top{display:none}
+    section.card{box-shadow:none; border:1px solid #ccc; break-inside:avoid-page}
+    .hero{background:#1f3f9e !important; -webkit-print-color-adjust:exact; print-color-adjust:exact}
+  }
+</style>
+</head>
+<body id="top">
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">나만의 RPG<small>개인정보처리방침 · 계정 삭제 안내 · 사업자등록번호 260-33-01929</small></div>
+    <nav class="nav" aria-label="페이지 목차">
+      <a href="#privacy" class="nav-active">개인정보처리방침</a>
+      <a href="terms.html">이용약관</a>
+      <a href="#account-deletion" class="nav-danger">계정 삭제</a>
+      <a href="#english">English</a>
+    </nav>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <header class="hero">
+    <h1>나만의 RPG 개인정보처리방침 및 계정 삭제 안내</h1>
+    <p>운영자: <strong>찰진게임즈</strong> (개인사업자) · 대표: <strong>강재욱</strong> · 사업자등록번호 <strong>260-33-01929</strong></p>
+    <div class="meta">
+      <span>시행일: <span class="ph">2026년 12월 30일</span></span>
+      <span>버전 1.1</span>
+      <span>적용 서비스: Steam(PC) · Apple App Store(iOS) · Google Play(Android)</span>
+    </div>
+    <p class="changelog">변경 이력: v1.0 (2026년 12월 24일) 최초 제정 → v1.1 (2026년 12월 30일) 사업자등록번호 추가 · Sentry 처리위탁 반영 · 개인정보 보호책임자 연락처 변경 · 이용약관 링크 추가</p>
+  </header>
+
+  <!-- 계정 삭제 경로를 페이지 최상단에 노출 (Google Play 정책: 쉽게 발견 가능해야 함) -->
+  <div class="quick" role="note" aria-label="계정 삭제 요청 바로가기">
+    <div class="q-ico" aria-hidden="true">🗑️</div>
+    <div class="q-txt">
+      <strong>나만의 RPG 계정을 삭제하시겠어요?</strong>
+      <span>앱을 실행하지 않아도 이 페이지에서 바로 삭제를 요청할 수 있습니다. 계정 및 관련 데이터는 요청 확인 후 영업일 기준 7일 이내에 영구 삭제됩니다.</span>
+    </div>
+    <a class="btn" href="#account-deletion">계정 삭제 방법 보기 →</a>
+  </div>
+
+  <!-- 1. 개인정보처리방침                                            -->
+  <section class="card" id="privacy">
+    <h2><span class="no">01</span>개인정보처리방침</h2>
+
+    <p><strong>찰진게임즈</strong>(이하 “회사”)은 <strong>나만의 RPG</strong>(이하 “서비스”)을 제공함에 있어 「개인정보 보호법」 등 관련 법령을 준수하며, 이용자의 개인정보를 안전하게 보호하기 위해 다음과 같이 개인정보처리방침을 정하고 공개합니다.</p>
+    <p class="small">서비스 이용에 관한 일반 사항은 <a href="terms.html"><strong>나만의 RPG 서비스 이용약관</strong></a>에서 확인할 수 있습니다.</p>
+
+    <h3>1. 총칙 및 적용 범위</h3>
+    <ul>
+      <li>본 방침은 회사가 제공하는 <strong>나만의 RPG</strong>과 PC(Steam), iOS(App Store), Android(Google Play) 버전 및 이와 연동되는 웹페이지·고객지원 채널에 적용됩니다.</li>
+      <li>서비스는 <strong>만 15세 이상</strong> 이용자를 대상으로 하며(등급: 15세이용가), 만 14세 미만 아동의 개인정보를 의도적으로 수집하지 않습니다.</li>
+      <li>각 플랫폼(Google, Apple, Valve/Steam)이 자체적으로 수집·처리하는 정보에는 해당 사업자의 개인정보처리방침이 적용됩니다.</li>
+    </ul>
+
+    <h3>2. 수집하는 개인정보의 항목 및 수집 방법</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>구분</th><th>수집 항목</th><th>수집 방법</th><th class="c">필수/선택</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>계정·로그인 정보</strong></td>
+            <td>
+              · <strong>Google</strong>: Google 계정 고유 식별자(sub), 이메일 주소, 프로필 이름(제공 동의 시)<br>
+              · <strong>Apple(Sign in with Apple)</strong>: Apple 사용자 식별자, 이메일 주소(또는 Apple의 이메일 가리기 릴레이 주소), 이름(최초 로그인 시 제공 동의한 경우)<br>
+              · <strong>Steam</strong>: Steam ID(64비트 숫자), Steam 프로필 닉네임·아바타 URL, 해당 게임 보유 여부
+            </td>
+            <td>이용자가 로그인할 때 해당 플랫폼으로부터 제공받음</td>
+            <td class="c">필수</td>
+          </tr>
+          <tr>
+            <td><strong>크로스플랫폼 연동 정보</strong></td>
+            <td>동일 이용자에게 연결된 플랫폼별 계정 식별자, 연동 일시, 연동 해제 이력</td>
+            <td>이용자가 계정 연동 기능을 사용할 때 생성</td>
+            <td class="c">필수<br><small>(연동 시)</small></td>
+          </tr>
+          <tr>
+            <td><strong>게임 저장·이용 데이터</strong></td>
+            <td>캐릭터 정보(이름·외형·레벨·경험치), 스킬·스탯, 인벤토리·장비·재화, 퀘스트·업적·도감, 플레이 시간, 게임 설정값, 세이브 데이터 버전, 접속 플랫폼</td>
+            <td>이용자의 게임 플레이 과정에서 생성·저장</td>
+            <td class="c">필수</td>
+          </tr>
+          <tr>
+            <td><strong>결제·구매 정보</strong></td>
+            <td>플랫폼 결제 영수증 번호·주문 ID, 구매 상품명, 구매 일시, 결제 금액, 환불·취소 내역, 지급 아이템 내역<br><small>※ 카드번호·계좌번호 등 결제수단 정보는 Google·Apple·Steam이 직접 처리하며 회사는 수집·저장하지 않습니다.</small></td>
+            <td>Google Play·App Store·Steam 결제 시스템을 통해 수신</td>
+            <td class="c">필수<br><small>(결제 시)</small></td>
+          </tr>
+          <tr>
+            <td><strong>기기·접속·진단 정보</strong></td>
+            <td>IP 주소, 기기 모델명, 운영체제(OS) 종류·버전, 앱 버전, 언어·국가 설정, 접속 일시, 접속 기록, 게임 내 오류·충돌(크래시) 로그, 진단·성능 로그</td>
+            <td>서비스 이용 과정에서 자동 수집</td>
+            <td class="c">필수<br><small>(자동 수집)</small></td>
+          </tr>
+          <tr>
+            <td><strong>고객 문의 정보</strong></td>
+            <td>문의 내용, 문의 시 전달한 이메일 주소·닉네임, 첨부 파일, 답변 기록</td>
+            <td>이용자가 이메일·문의 채널로 직접 입력·제공</td>
+            <td class="c">선택</td>
+          </tr>
+          <tr>
+            <td><strong>마케팅·광고 정보</strong></td>
+            <td>현재 수집하지 않음. 향후 광고성 정보 수신 또는 광고 SDK 도입 시 사전 고지 및 별도 동의를 받음</td>
+            <td>—</td>
+            <td class="c">해당 없음</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">※ 위 항목은 서비스 제공에 반드시 필요한 최소한의 정보입니다. 선택 항목에 동의하지 않아도 서비스 이용에는 제한이 없으나, 고객 문의 응대가 어려울 수 있습니다.</p>
+
+    <h3>3. 개인정보의 처리 목적</h3>
+    <ol>
+      <li><strong>계정 생성·인증 및 크로스플랫폼 연동</strong>: Google·Apple·Steam 로그인 확인, 하나의 계정으로 PC·iOS·Android에서 동일한 게임 데이터를 이어서 이용할 수 있도록 계정 연결</li>
+      <li><strong>서비스 제공 및 운영</strong>: 게임 저장 데이터 보관·동기화, 콘텐츠·업데이트 제공, 공지 전달, 고객 문의 응대 및 분쟁 처리</li>
+      <li><strong>결제 및 환불 처리</strong>: 인앱 결제 확인, 구매 상품 지급, 환불·청약철회 대응</li>
+      <li><strong>부정 이용 방지 및 서비스 안정성 확보</strong>: 비정상 접속·어뷰징·계정 도용 방지, 오류 분석, 보안 점검, 접속 기록 관리</li>
+      <li><strong>서비스 개선 및 통계 분석</strong>: 이용 현황을 통계적으로 분석하여 콘텐츠·편의성 개선(가능한 경우 비식별·가명 처리)</li>
+      <li><strong>법령상 의무 이행</strong>: 전자상거래법, 세법, 통신비밀보호법 등에 따른 기록 보관</li>
+    </ol>
+
+    <h3>4. 개인정보의 보유 기간 및 파기</h3>
+    <h4>4-1. 보유 기간</h4>
+    <ul>
+      <li>회원의 개인정보는 <strong>계정이 존재하는 동안</strong> 또는 <strong>수집한 목적을 달성할 때까지</strong> 보유합니다.</li>
+      <li><strong>회원 탈퇴(계정 삭제) 시 지체 없이 파기</strong>합니다. 다만, 다음의 정보는 관련 법령에 따라 일정 기간 별도 보관합니다.</li>
+      <li>장기 미이용 계정: 최종 접속일로부터 <strong>1년</strong> 동안 서비스를 이용하지 않은 계정은 휴면 계정으로 전환하거나 파기하며, 전환 전 사전에 이메일 등으로 알립니다. 이용자가 원하면 언제든지 계정을 삭제할 수 있습니다.</li>
+    </ul>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>법령</th><th>보관 항목</th><th class="c">보관 기간</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>전자상거래 등에서의 소비자보호에 관한 법률</td><td>계약 또는 청약철회 등에 관한 기록</td><td class="c">5년</td></tr>
+          <tr><td>전자상거래 등에서의 소비자보호에 관한 법률</td><td>대금결제 및 재화 등의 공급에 관한 기록</td><td class="c">5년</td></tr>
+          <tr><td>전자상거래 등에서의 소비자보호에 관한 법률</td><td>소비자의 불만 또는 분쟁처리에 관한 기록</td><td class="c">3년</td></tr>
+          <tr><td>전자상거래 등에서의 소비자보호에 관한 법률</td><td>표시·광고에 관한 기록</td><td class="c">6개월</td></tr>
+          <tr><td>국세기본법 등 세법</td><td>거래 기록·세금계산서 등</td><td class="c">5년</td></tr>
+          <tr><td>통신비밀보호법</td><td>서비스 접속기록(로그인 기록 등)</td><td class="c">3개월</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h4>4-2. 파기 절차 및 방법</h4>
+    <ul>
+      <li><strong>절차</strong>: 개인정보 보유 목적이 달성되거나 계정 삭제 요청이 확인되면, 내부 절차에 따라 해당 정보를 선별하여 지체 없이 파기합니다. 법령에 따라 보관해야 하는 정보는 별도의 분리된 저장소에 보관한 뒤 보관 기간이 끝나면 파기합니다.</li>
+      <li><strong>방법</strong>: 전자적 파일은 복구할 수 없는 방법으로 영구 삭제하고, 출력물 등 서면은 분쇄하거나 소각합니다.</li>
+    </ul>
+
+    <h3>5. 개인정보의 제3자 제공</h3>
+    <p>회사는 이용자의 개인정보를 본 방침에서 정한 범위 내에서만 처리하며, 원칙적으로 제3자에게 제공하지 않습니다. 다만 다음의 경우에는 예외로 합니다.</p>
+    <ul>
+      <li>이용자가 사전에 제3자 제공에 대한 별도의 동의를 한 경우</li>
+      <li>법률에 특별한 규정이 있거나, 수사·재판 등 법령상 의무를 이행하기 위하여 적법한 절차에 따라 요청받은 경우</li>
+    </ul>
+    <p class="small">※ Google Play·App Store·Steam을 통한 결제 및 인증은 각 플랫폼 사업자가 자신의 개인정보처리방침에 따라 독립적으로 처리합니다. 회사는 결제 완료 확인을 위한 영수증·주문 정보만 제공받습니다.</p>
+
+    <h3>6. 개인정보 처리위탁 및 국외 이전</h3>
+    <p>회사는 서비스 제공을 위해 다음과 같이 개인정보 처리 업무를 위탁하거나 개인정보를 국외로 이전합니다. 「개인정보 보호법」 제28조의8에 따라 이전받는 자, 국가, 항목, 목적, 보유 기간 및 거부 방법을 안내합니다.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>이전받는 자(수탁자)</th><th>국가</th><th>이전 항목</th><th>이전 목적</th><th>보유 기간</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Google LLC / Google Ireland Limited (Google Play, Google 로그인)</td>
+            <td>미국, 아일랜드</td>
+            <td>Google 계정 식별자, 이메일, 기기·구매 정보</td>
+            <td>로그인 인증, 앱 배포, 결제 처리</td>
+            <td>위탁 계약 기간 및 해당 사업자 정책에 따름</td>
+          </tr>
+          <tr>
+            <td>Apple Inc. (Sign in with Apple, App Store)</td>
+            <td>미국</td>
+            <td>Apple 사용자 식별자, 이메일(릴레이 주소 포함), 구매 정보</td>
+            <td>로그인 인증, 앱 배포, 결제 처리</td>
+            <td>위탁 계약 기간 및 해당 사업자 정책에 따름</td>
+          </tr>
+          <tr>
+            <td>Valve Corporation (Steam)</td>
+            <td>미국</td>
+            <td>Steam ID, 프로필 닉네임·아바타, 게임 보유 정보, 구매 정보</td>
+            <td>로그인 인증, 게임 배포, 결제 처리, 클라우드 세이브 연동</td>
+            <td>위탁 계약 기간 및 해당 사업자 정책에 따름</td>
+          </tr>
+          <tr>
+            <td>Supabase (클라우드 서버·데이터베이스)</td>
+            <td>대한민국 및 미국 (Supabase 클라우드 인프라)</td>
+            <td>계정 정보, 게임 저장 데이터, 접속·오류 로그</td>
+            <td>게임 서버 운영, 크로스플랫폼 세이브 저장·동기화</td>
+            <td>위탁 계약 기간 동안</td>
+          </tr>
+          <tr>
+            <td>Sentry (Functional Software, Inc.)</td>
+            <td>미국</td>
+            <td>오류·충돌(크래시) 로그, 기기·OS·앱 버전 정보, 비식별 진단 정보</td>
+            <td>게임 오류 감지·분석 및 안정성 개선</td>
+            <td>위탁 계약 기간 및 해당 사업자 정책에 따름</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li><strong>이전 시점 및 방법</strong>: 이용자가 로그인·결제·게임 이용을 위해 전송을 요청한 시점에 정보통신망을 통해 암호화(TLS)하여 전송합니다.</li>
+      <li><strong>거부 방법</strong>: 이용자는 국외 이전을 거부할 수 있습니다. 다만 로그인 인증·결제·크로스플랫폼 세이브에 필수적인 이전을 거부하는 경우 해당 기능을 이용할 수 없으며, 서비스 이용을 중단(계정 삭제)할 수 있습니다.</li>
+      <li>회사는 위탁 계약 체결 시 개인정보 보호 관련 법령 준수, 안전성 확보 조치, 재위탁 제한, 손해배상 등을 규정하고 수탁자를 관리·감독합니다.</li>
+    </ul>
+
+    <h3>7. 정보주체의 권리·의무 및 행사 방법</h3>
+    <p>이용자는 언제든지 자신의 개인정보에 대해 다음 권리를 행사할 수 있습니다.</p>
+    <ul>
+      <li>개인정보의 <strong>열람</strong>, <strong>정정·삭제</strong>, <strong>처리 정지</strong> 요청</li>
+      <li>개인정보 수집·이용 및 마케팅 수신 등 <strong>동의의 철회</strong></li>
+      <li><strong>계정 및 데이터 삭제</strong> 요청(자세한 내용은 아래 <a href="#account-deletion">계정 및 데이터 삭제 안내</a> 참고)</li>
+    </ul>
+    <p>권리 행사는 게임 내 설정 메뉴 또는 <strong>ahemsansdml123@gmail.com</strong>로 요청할 수 있으며, 회사는 본인 확인 후 지체 없이(늦어도 10일 이내) 조치하고 결과를 알려드립니다. 대리인을 통한 행사도 가능하며, 이 경우 위임장 등 확인 서류를 요청할 수 있습니다. 이용자가 개인정보의 오류에 대한 정정을 요청한 경우, 정정을 완료하기 전까지 해당 개인정보를 이용하거나 제공하지 않습니다.</p>
+
+    <h3>8. 개인정보 보호책임자 및 문의처</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>구분</th><th>내용</th></tr></thead>
+        <tbody>
+          <tr><td>개인정보 보호책임자</td><td><span class="ph">강재욱</span> (대표)</td></tr>
+          <tr><td>문의 이메일</td><td><span class="ph">ahemsansdml123@gmail.com</span></td></tr>
+          <tr><td>전화</td><td>010-4431-7984</td></tr>
+          <tr><td>주소</td><td><span class="ph">경기도 평택시 현덕면 화양용비로 60, 104동 1904호</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>이용자는 서비스 이용 중 발생한 개인정보 보호 관련 문의·불만·권리 행사를 위 연락처로 요청할 수 있으며, 회사는 지체 없이 답변·처리하겠습니다.</p>
+
+    <h3>9. 개인정보 자동 수집 장치(쿠키 등)의 설치·운영 및 거부</h3>
+    <ul>
+      <li>회사는 로그인 상태 유지, 언어 설정 저장 등 이용 편의를 위해 쿠키(Cookie) 또는 이와 유사한 저장 기술을 사용할 수 있습니다.</li>
+      <li>이용자는 웹브라우저 설정(도구 → 인터넷 옵션 → 개인정보, 또는 브라우저의 쿠키 차단 설정) 또는 모바일 기기의 광고·추적 설정을 통해 쿠키 저장을 거부할 수 있습니다. 다만 필수 쿠키를 차단하면 로그인 등 일부 기능 이용이 어려울 수 있습니다.</li>
+      <li>회사는 현재 행태정보 기반 맞춤형 광고를 위한 제3자 쿠키를 사용하지 않습니다.</li>
+    </ul>
+
+    <h3>10. 개인정보의 안전성 확보 조치</h3>
+    <ul>
+      <li><strong>기술적 조치</strong>: 개인정보 전송 시 암호화(TLS 1.2 이상), 비밀번호·인증 토큰 등 중요 정보의 암호화 저장, 접근 권한 최소화, 침입 차단 및 보안 프로그램 운영</li>
+      <li><strong>관리적 조치</strong>: 개인정보 처리 담당자 최소화 및 정기 교육, 접근 권한 관리 및 정기 점검, 개인정보 처리 내부 관리계획 수립·운영</li>
+      <li><strong>물리적 조치</strong>: 개인정보가 저장된 서버·매체의 접근 통제 및 잠금 장치</li>
+    </ul>
+
+    <h3>11. 만 14세 미만 아동의 개인정보</h3>
+    <p>서비스는 만 15세 이상 이용자를 대상으로 하며, 회사는 만 14세 미만 아동의 개인정보를 수집하지 않습니다. 만 14세 미만 아동이 서비스를 이용한 사실이 확인된 경우, 해당 계정과 정보를 지체 없이 파기하겠습니다.</p>
+
+    <h3>12. 권익 침해 구제 방법</h3>
+    <p>개인정보 침해에 대한 신고·상담·구제가 필요한 경우 아래 기관에 문의할 수 있습니다.</p>
+    <ul>
+      <li>개인정보 분쟁조정위원회: 1833-6972 (<a href="https://www.kopico.go.kr" target="_blank" rel="noopener">www.kopico.go.kr</a>)</li>
+      <li>개인정보 침해신고센터: 118 (<a href="https://privacy.kisa.or.kr" target="_blank" rel="noopener">privacy.kisa.or.kr</a>)</li>
+      <li>대검찰청 사이버수사과: 1301 (<a href="https://www.spo.go.kr" target="_blank" rel="noopener">www.spo.go.kr</a>) · 경찰청 사이버수사국: 182 (<a href="https://ecrm.police.go.kr" target="_blank" rel="noopener">ecrm.police.go.kr</a>)</li>
+    </ul>
+
+    <h3>13. 개인정보처리방침의 변경</h3>
+    <p>이 개인정보처리방침은 시행일부터 적용됩니다. 법령·정책 또는 서비스 변경에 따라 내용이 추가·삭제·수정될 경우, 변경 사항을 시행일 최소 7일 전(중요한 내용의 경우 30일 전)부터 본 페이지 또는 게임 내 공지를 통해 알리겠습니다.</p>
+    <ul>
+      <li><strong>v1.1 (2026년 12월 30일)</strong>: 사업자등록번호 추가, 개인정보 처리위탁 및 국외 이전 표에 Sentry(Functional Software, Inc.) 추가, 개인정보 보호책임자 전화번호 변경(듀얼넘버 도입), 이용약관 링크 추가</li>
+      <li><strong>v1.0 (2026년 12월 24일)</strong>: 개인정보처리방침 및 계정 및 데이터 삭제 안내 최초 제정·시행</li>
+    </ul>
+
+    <h3>14. 청약철회 및 환불 안내</h3>
+    <p>유료 콘텐츠의 청약철회·환불은 「전자상거래 등에서의 소비자보호에 관한 법률」 및 각 플랫폼(Google Play·App Store·Steam)의 환불 정책에 따릅니다. 환불 요청은 구매가 이루어진 플랫폼의 고객센터를 통해 신청하거나 <strong>ahemsansdml123@gmail.com</strong>로 문의할 수 있습니다.</p>
+
+    <p class="small" style="margin-bottom:18px">공고일: <span class="ph">2026년 12월 30일</span> · 시행일: <span class="ph">2026년 12월 30일</span> · 버전 <span class="ph">1.1</span></p>
+  </section>
+
+  <!-- 2. 계정 및 데이터 삭제 안내 (#account-deletion)                 -->
+  <section class="card" id="account-deletion" style="border-top:4px solid var(--danger)">
+    <h2><span class="no" style="color:var(--danger)">02</span>계정 및 데이터 삭제 안내</h2>
+
+    <div class="notice danger">
+      <strong>나만의 RPG</strong> (개발·운영: <strong>찰진게임즈</strong>) 계정을 삭제하는 방법을 안내합니다. <strong>앱을 실행할 수 없거나 이미 앱을 삭제한 경우에도</strong> 아래 웹 요청 방법으로 계정을 삭제할 수 있습니다. 거주 지역과 관계없이 모든 이용자가 이용할 수 있습니다.
+    </div>
+
+    <h3>1. 앱에서 계정 삭제하기 (가장 빠른 방법)</h3>
+    <ol class="steps danger">
+      <li><b>게임 실행 후 로그인</b>삭제할 계정으로 로그인합니다.</li>
+      <li><b>설정 메뉴로 이동</b> 메인 화면 우측 상단의 <strong>설정(⚙)</strong>을 누릅니다.</li>
+      <li><b>계정 → 계정 삭제 선택</b> “계정 삭제” 항목을 누르고, 삭제되는 데이터와 보관되는 데이터에 대한 안내를 확인합니다.</li>
+      <li><b>최종 확인</b> 안내 문구를 확인하고 “계정 삭제”를 눌러 요청을 접수합니다. <small>(실수로 삭제되지 않도록 확인 단계가 있습니다.)</small></li>
+      <li><b>처리 및 완료 안내</b> 계정 및 관련 데이터는 영업일 기준 <strong>7일 이내</strong>에 영구 삭제되며, 완료 시 등록된 이메일 또는 앱 알림으로 알려드립니다.</li>
+    </ol>
+    <div class="path"><b>경로</b><span class="arrow">›</span>설정(⚙)<span class="arrow">›</span>계정<span class="arrow">›</span>계정 삭제<span class="arrow">›</span>확인<span class="arrow">›</span>삭제 요청</div>
+
+    <h3>2. 웹에서 계정 삭제 요청하기 (앱 실행 없이 가능)</h3>
+    <p>아래 <strong>이메일</strong>로 삭제를 요청할 수 있습니다. 웹사이트(<strong>본 페이지</strong>)에 고객지원 문의 폼이 있다면 그곳으로도 요청할 수 있습니다. 앱을 다시 설치하실 필요는 없습니다.</p>
+    <ol class="steps danger">
+      <li><b>이메일 보내기</b> 받는 사람: <strong>ahemsansdml123@gmail.com</strong> / 제목: <strong>나만의 RPG 계정 삭제 요청</strong></li>
+      <li><b>아래 양식을 복사해 본문에 작성</b> 본인 확인에 필요한 최소한의 정보만 적어 주세요.</li>
+      <li><b>본인 확인</b> 요청하신 플랫폼 계정으로 본인 확인을 진행합니다. (영업일 기준 최대 2일 소요)</li>
+      <li><b>삭제 처리 및 완료 회신</b> 요청 접수일로부터 영업일 기준 <strong>7일 이내</strong>에 계정과 관련 데이터를 영구 삭제하고, 완료 사실을 회신합니다.</li>
+    </ol>
+
+    <div class="template" aria-label="계정 삭제 요청 양식">제목: 나만의 RPG 계정 삭제 요청
+
+1. 로그인 플랫폼 (Google / Apple / Steam 중 하나):
+2. 해당 플랫폼 계정 이메일 또는 게임 내 닉네임·회원번호:
+3. 연동된 다른 플랫폼 계정이 있다면 함께 기재:
+4. 요청 내용: "내 나만의 RPG 계정과 관련 데이터 전체의 삭제를 요청합니다."</div>
+
+    <div style="display:flex; gap:10px; flex-wrap:wrap; margin:4px 0 18px">
+      <a class="btn" href="mailto:ahemsansdml123@gmail.com">✉️ 이메일로 삭제 요청하기</a>
+      <a class="btn btn-outline" href="mailto:ahemsansdml123@gmail.com?body=%EC%A0%9C%EB%AA%A9%3A%20%EB%82%98%EB%A7%8C%EC%9D%98%20RPG%20%EA%B3%84%EC%A0%95%20%EC%82%AD%EC%A0%9C%20%EC%9A%94%EC%B2%AD%0A%0A1.%20%EB%A1%9C%EA%B7%B8%EC%9D%B8%20%ED%94%8C%EB%9E%AB%ED%8F%BC%20%28Google%20%2F%20Apple%20%2F%20Steam%20%EC%A4%91%20%ED%95%98%EB%82%98%29%3A%0A2.%20%ED%95%B4%EB%8B%B9%20%ED%94%8C%EB%9E%AB%ED%8F%BC%20%EA%B3%84%EC%A0%95%20%EC%9D%B4%EB%A9%94%EC%9D%BC%20%EB%98%90%EB%8A%94%20%EA%B2%8C%EC%9E%84%20%EB%82%B4%20%EB%8B%89%EB%84%A4%EC%9E%84%C2%B7%ED%9A%8C%EC%9B%90%EB%B2%88%ED%98%B8%3A%0A3.%20%EC%97%B0%EB%8F%99%EB%90%9C%20%EB%8B%A4%EB%A5%B8%20%ED%94%8C%EB%9E%AB%ED%8F%BC%20%EA%B3%84%EC%A0%95%EC%9D%B4%20%EC%9E%88%EB%8B%A4%EB%A9%B4%20%ED%95%A8%EA%BB%98%20%EA%B8%B0%EC%9E%AC%3A%0A4.%20%EC%9A%94%EC%B2%AD%20%EB%82%B4%EC%9A%A9%3A%20%22%EB%82%B4%20%EB%82%98%EB%A7%8C%EC%9D%98%20RPG%20%EA%B3%84%EC%A0%95%EA%B3%BC%20%EA%B4%80%EB%A0%A8%20%EB%8D%B0%EC%9D%B4%ED%84%B0%20%EC%A0%84%EC%B2%B4%EC%9D%98%20%EC%82%AD%EC%A0%9C%EB%A5%BC%20%EC%9A%94%EC%B2%AD%ED%95%A9%EB%8B%88%EB%8B%A4.%22%0A">📋 양식 미리 채운 이메일 열기</a>
+    </div>
+
+    <h3>3. 삭제되는 데이터와 보관되는 데이터</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th style="width:50%">영구 삭제되는 데이터</th><th>법령에 따라 일정 기간 보관되는 데이터</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <ul style="margin:0">
+                <li>플랫폼 계정 식별자 및 연동 정보(Google·Apple·Steam 연결 정보)</li>
+                <li>이메일 주소, 이름, 닉네임 등 계정 정보</li>
+                <li>게임 저장 데이터: 캐릭터, 레벨·경험치, 스킬, 인벤토리·장비·재화, 퀘스트·업적·도감, 플레이 시간, 설정값</li>
+                <li>크로스플랫폼 세이브 데이터 및 계정 연동 이력</li>
+                <li>고객 문의 내용·답변 기록(법정 보관 대상 제외)</li>
+                <li>광고·마케팅 수신 동의 정보(해당 시)</li>
+              </ul>
+            </td>
+            <td>
+              <ul style="margin:0">
+                <li><strong>계약 또는 청약철회 등에 관한 기록</strong> — 5년 (전자상거래법)</li>
+                <li><strong>대금결제 및 재화 등의 공급에 관한 기록</strong>(주문번호·결제금액·구매 상품·환불 내역) — 5년 (전자상거래법)</li>
+                <li><strong>소비자의 불만 또는 분쟁처리에 관한 기록</strong> — 3년 (전자상거래법)</li>
+                <li><strong>표시·광고에 관한 기록</strong> — 6개월 (전자상거래법)</li>
+                <li><strong>세법상 거래 기록</strong> — 5년 (국세기본법 등)</li>
+                <li><strong>접속 기록(로그)</strong> — 3개월 (통신비밀보호법)</li>
+              </ul>
+              <p class="small" style="margin:6px 0 0">※ 위 정보는 계정 삭제 후에도 별도의 분리된 저장소에 최소한으로 보관하며, 보관 기간이 끝나면 지체 없이 파기합니다. 다른 데이터와 연결되지 않도록 분리 보관합니다.</p>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>4. 꼭 확인해 주세요</h3>
+    <ul>
+      <li><strong>플랫폼 계정은 삭제되지 않습니다.</strong> 회사가 삭제하는 것은 <strong>나만의 RPG</strong>의 게임 계정과 데이터입니다. Google·Apple·Steam 계정 자체는 각 사업자에서 별도로 관리됩니다.</li>
+      <li><strong>Apple 로그인 이용자</strong>: 계정 삭제 시 회사는 Apple에 <strong>Sign in with Apple 토큰 폐기(연결 해제)</strong>를 요청하며, 앱에 저장된 로그인 정보도 함께 삭제됩니다.</li>
+      <li><strong>Google·Steam 로그인 이용자</strong>: 계정 연동이 해제되고, 다른 기기에서 로그인된 세션도 종료됩니다.</li>
+      <li><strong>유료 구독이 있는 경우</strong>: Google Play 또는 App Store에서 <strong>구독을 먼저 해지</strong>해 주세요. 계정을 삭제해도 플랫폼 구독은 자동으로 해지되지 않으며 결제가 계속될 수 있습니다.</li>
+      <li><strong>권리 행사 제한 안내</strong>: 부정 이용 방지·수사 기관의 적법한 요청·법령상 보관 의무가 있는 경우 등 법률에 특별한 규정이 있는 경우에는 일부 정보의 삭제가 제한될 수 있습니다.</li>
+      <li><strong>계정은 유지하고 게임 데이터만 삭제</strong>하고 싶은 경우: 게임 내 <strong>설정 → 계정 → 게임 데이터 초기화</strong>를 이용하거나, 제목을 “<strong>나만의 RPG 데이터 삭제 요청(계정 유지)</strong>”로 하여 이메일로 요청할 수 있습니다. 이 경우 로그인 계정은 유지됩니다.</li>
+    </ul>
+
+    <h3>5. 처리 기간 요약</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>단계</th><th>내용</th><th class="c">소요 기간</th></tr></thead>
+        <tbody>
+          <tr><td>앱 내 요청</td><td>요청 즉시 접수, 본인 확인 불요</td><td class="c">즉시 접수</td></tr>
+          <tr><td>웹 요청</td><td>이메일 접수 후 본인 확인</td><td class="c">최대 2영업일</td></tr>
+          <tr><td>계정 및 데이터 영구 삭제</td><td>삭제 진행 및 완료 회신</td><td class="c">접수 확인 후 7영업일 이내</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin-bottom:18px">문의: <strong>ahemsansdml123@gmail.com</strong> · 운영: <strong>찰진게임즈</strong> (<span class="ph">본 페이지</span>)</p>
+  </section>
+
+  <!-- 3. English Summary                                             -->
+  <section class="card en" id="english" lang="en">
+    <h2><span class="no">03</span>Privacy Policy &amp; Account Deletion — English Summary</h2>
+    <p><em>This is a convenience summary of the Korean Privacy Policy above; the Korean version is the governing text.</em></p>
+
+    <h3>1. Who we are and what we collect</h3>
+    <p><strong>나만의 RPG</strong> (“the Game”) is operated by <strong>찰진게임즈</strong> (business name), Republic of Korea. To provide the Game across Steam (PC), the Apple App Store (iOS) and Google Play (Android), we collect:</p>
+    <ul>
+      <li><strong>Account / sign-in data</strong>: Google account ID and email; Apple user identifier, email (including Apple’s Hide My Email relay address) and name if shared; Steam ID, profile nickname/avatar and game ownership status.</li>
+      <li><strong>Cross-platform link data</strong>: identifiers linking your Google / Apple / Steam accounts to one Game account.</li>
+      <li><strong>Game save &amp; usage data</strong>: characters, level/XP, skills, inventory, currency, quests, achievements, playtime and settings.</li>
+      <li><strong>Purchase data</strong>: store order/receipt ID, product, purchase date, amount and refund records. Payment card details are processed by Google, Apple or Steam and are never collected by us.</li>
+      <li><strong>Device / log data</strong>: IP address, device model, OS and app version, language/country, access timestamps and crash/diagnostic logs.</li>
+      <li><strong>Support inquiries</strong> you send to us (optional).</li>
+    </ul>
+    <p>We do <strong>not</strong> collect location, contacts, photos, health data or advertising identifiers at this time. The Game is intended for users aged <strong>15 and over</strong> and is not directed at children under 14.</p>
+
+    <h3>2. Purpose, retention and sharing</h3>
+    <p>We use the data to create and authenticate accounts, provide cross-platform cloud saves, process purchases and refunds, respond to support requests, prevent abuse and comply with law. Account data is deleted when your account is deleted, except where retention is required by Korean law (e-commerce records: 5 years for contract/payment records, 3 years for complaint/dispute records, 6 months for advertising records; tax records: 5 years; access logs: 3 months under the Protection of Communications Secrets Act).</p>
+    <p>We do not sell personal data or provide it to third parties except with your consent or as required by law. We use service providers and transfer data internationally to Google LLC / Google Ireland Ltd. (US, Ireland), Apple Inc. (US), Valve Corporation (US), <strong>Supabase</strong> (<strong>대한민국 및 미국 (Supabase 클라우드 인프라)</strong>) for authentication, distribution, payment and cloud server operation, and <strong>Sentry (Functional Software, Inc.)</strong> (US) for game error detection, analysis and stability improvement (crash/error logs, device/OS/app version information and non-identifying diagnostic data). You may refuse international transfer, but authentication and cross-platform saves may then be unavailable.</p>
+
+    <h3>3. Your rights and contact</h3>
+    <p>You may access, correct, delete or restrict processing of your personal data and withdraw consent at any time by using in-game settings or emailing <strong>ahemsansdml123@gmail.com</strong>. Privacy officer: <strong>강재욱</strong>, <strong>ahemsansdml123@gmail.com</strong>. Complaints may also be filed with the Personal Information Dispute Mediation Committee (1833-6972) or the Personal Information Infringement Report Center (118).</p>
+
+    <h3>4. Account &amp; data deletion (summary)</h3>
+    <ul>
+      <li><strong>In the Game</strong>: Settings (⚙) → Account → Delete Account → confirm. <em>(Data begins deletion immediately; completion notice is sent.)</em></li>
+      <li><strong>On the web (no app required)</strong>: email <strong>ahemsansdml123@gmail.com</strong> with the subject “<strong>나만의 RPG Account Deletion Request</strong>”, including (1) sign-in platform (Google / Apple / Steam), (2) that platform’s email address or your in-game nickname/member ID, and (3) any other linked platform accounts. We verify ownership (up to 2 business days) and permanently delete the account and associated data <strong>within 7 business days</strong> of confirming the request, then confirm completion to you.</li>
+      <li><strong>Deleted</strong>: account identifiers, linked sign-in data, email/name/nickname, all game save data (characters, level, inventory, currency, achievements, playtime), cross-platform link data, and support records (unless legally retained).</li>
+      <li><strong>Retained under Korean law</strong>: contract/payment/refund records (5 years), complaint/dispute records (3 years), advertising records (6 months), tax records (5 years), access logs (3 months). These are kept separately and destroyed when the period ends.</li>
+      <li><strong>Platform accounts are not deleted</strong>: your Google, Apple or Steam account remains with those providers. For Apple sign-in, we also request revocation of Sign in with Apple tokens. If you have an active subscription, cancel it in Google Play or the App Store first. To delete only your game save while keeping the account, use Settings → Account → Reset Game Data or email us with the subject “Data Deletion Request (Keep Account)”.</li>
+      <li>This deletion path is available to all users worldwide. Estimated timeline: 7 business days after the request is confirmed.</li>
+    </ul>
+    <p class="small">Contact: <strong>ahemsansdml123@gmail.com</strong> · <strong>본 페이지</strong> · Effective date: <strong>2026년 12월 30일</strong> (v1.1)</p>
+  </section>
+
+  <footer>
+    <div class="biz">
+      <div><b>상호명</b> 찰진게임즈</div>
+      <div><b>대표자</b> 강재욱</div>
+      <div><b>사업자등록번호</b> 260-33-01929</div>
+      <div><b>통신판매업신고번호</b> 신고 예정</div>
+      <div><b>주소</b> 경기도 평택시 현덕면 화양용비로 60, 104동 1904호</div>
+      <div><b>대표전화</b> 010-4431-7984</div>
+      <div><b>이메일</b> ahemsansdml123@gmail.com</div>
+      <div><b>개인정보보호책임자</b> 강재욱</div>
+    </div>
+    <div>
+      <a href="#privacy">개인정보처리방침</a> ·
+      <a href="terms.html">이용약관</a> ·
+      <a href="#account-deletion">계정 삭제 안내</a> ·
+      <a href="#english">English Summary</a> ·
+      <a href="#top">맨 위로</a>
+    </div>
+    <p>© 2026 찰진게임즈. All rights reserved.</p>
+  </footer>
+</div>
+
+<a class="to-top" href="#top" aria-label="맨 위로">↑</a>
+
+</body>
+</html>

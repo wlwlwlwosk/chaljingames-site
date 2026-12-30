@@ -10,7 +10,7 @@
    · 디스코드 서버 초대 링크는  discordUrl  에 넣으면 사전예약 섹션의 디스코드 버튼이 자동 활성화됩니다.
    · 구글플레이·스팀·앱스토어 페이지가 열리면 googlePlayUrl / steamUrl / appStoreUrl 에 주소를 넣으세요.
    · 사업자등록번호는 SITE_CONFIG.businessNo 값을 바꾸면 #about 카드·푸터에 함께 반영됩니다.
-   · 문의 이메일·개인정보처리방침·계정 삭제 링크도 같은 블록에서 바꿀 수 있습니다.
+   · 문의 이메일·대표 전화·이용약관·개인정보처리방침·계정 삭제 링크도 같은 블록에서 바꿀 수 있습니다.
    · 히어로 공식 홍보 영상(단일 고정): 히어로 섹션 #promoVideo 의 <video> 가 assets/promo-video.mp4 를 재생합니다.
      영상을 바꾸려면 assets/promo-video.mp4 · assets/promo-poster.jpg 파일을 교체하고, 제목은 #promoTitle 텍스트를 바꾸면 됩니다.
    (아래 <script id="site-config"> 안이 유일한 수정 위치이며, HTML 본문은 손대지 않아도 됩니다.
@@ -26,9 +26,11 @@
     steamUrl: "",                // Steam 상점 URL — 비어 있으면 "출시 준비중" 버튼
     appStoreUrl: "",             // App Store URL — 비어 있으면 "출시 준비중" 버튼
     email: "ahemsansdml123@gmail.com",
+    phone: "010-4431-7984", // 대표 전화번호 (듀얼번호)
     businessNo: "260-33-01929", // 사업자등록번호 (홈택스 발급 완료 반영)
-    privacyUrl: "https://monumental-phoenix-555968.netlify.app/",
-    accountDeletionUrl: "https://monumental-phoenix-555968.netlify.app/#account-deletion"
+    termsUrl: "terms.html",
+    privacyUrl: "privacy.html",
+    accountDeletionUrl: "privacy.html#account-deletion"
   };
 </script>
 <title>찰진게임즈 — 나만의 RPG | 공식 홈페이지</title>
@@ -716,7 +718,7 @@ main,.site-footer{position:relative; z-index:1}
             <span class="lbl-off">네이버 게임 라운지 · 준비 중</span>
             <span class="lbl-on">네이버 게임 라운지 →</span>
           </button>
-          <p class="prereg-note">개인정보 처리에 관한 내용은 <a href="https://monumental-phoenix-555968.netlify.app/" data-link="privacy" target="_blank" rel="noopener noreferrer" style="color:var(--gold-2)">개인정보처리방침</a>에서 확인하실 수 있습니다.</p>
+          <p class="prereg-note">개인정보 처리에 관한 내용은 <a href="privacy.html" data-link="privacy" target="_blank" rel="noopener noreferrer" style="color:var(--gold-2)">개인정보처리방침</a>에서 확인하실 수 있습니다.</p>
         </div>
       </div>
     </div>
@@ -738,6 +740,7 @@ main,.site-footer{position:relative; z-index:1}
           <ul class="studio-list">
             <li><span class="k">대표</span><span class="v">강재욱</span></li>
             <li><span class="k">사업자등록번호</span><span class="v" data-config="businessNo">260-33-01929</span></li>
+            <li><span class="k">대표 전화</span><span class="v"><a href="tel:010-4431-7984" data-config="phone">010-4431-7984</a></span></li>
             <li><span class="k">문의 이메일</span><span class="v"><a href="mailto:ahemsansdml123@gmail.com" data-mailto>ahemsansdml123<br>@gmail.com</a></span></li>
             <li><span class="k">대표작</span><span class="v">나만의 RPG <span class="mono">(com.chaljingames.myrpg)</span></span></li>
             <li><span class="k">플랫폼</span><span class="v">Android · iOS · PC(Steam)</span></li>
@@ -747,15 +750,22 @@ main,.site-footer{position:relative; z-index:1}
         <div class="card">
           <h3>약관 · 개인정보</h3>
           <p class="card-en">PRIVACY &amp; ACCOUNT</p>
-          <p>개인정보처리방침 · 계정 및 데이터 삭제 안내<br>아래 링크에서 바로 확인하실 수 있습니다.</p>
-          <a class="legal-link" href="https://monumental-phoenix-555968.netlify.app/" data-link="privacy" target="_blank" rel="noopener noreferrer">
+          <p>이용약관 · 개인정보처리방침 · 계정 및 데이터 삭제 안내<br>아래 링크에서 바로 확인하실 수 있습니다.</p>
+          <a class="legal-link" href="terms.html" data-link="terms" target="_blank" rel="noopener noreferrer">
+            <span>
+              <strong>이용약관</strong>
+              <small>나만의 RPG 서비스 이용약관</small>
+            </span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="legal-link" href="privacy.html" data-link="privacy" target="_blank" rel="noopener noreferrer">
             <span>
               <strong>개인정보처리방침</strong>
               <small>나만의 RPG 서비스 개인정보 처리 안내</small>
             </span>
             <span class="arrow" aria-hidden="true">↗</span>
           </a>
-          <a class="legal-link" href="https://monumental-phoenix-555968.netlify.app/#account-deletion" data-link="deletion" target="_blank" rel="noopener noreferrer">
+          <a class="legal-link" href="privacy.html#account-deletion" data-link="deletion" target="_blank" rel="noopener noreferrer">
             <span>
               <strong>계정 및 데이터 삭제 안내</strong>
               <small>계정 삭제 요청 방법</small>
@@ -782,13 +792,14 @@ main,.site-footer{position:relative; z-index:1}
         <a href="#tester">테스터 신청</a>
         <a href="#prereg">사전예약</a>
         <a href="#about">회사·문의</a>
-        <a href="https://monumental-phoenix-555968.netlify.app/" data-link="privacy" target="_blank" rel="noopener noreferrer">개인정보처리방침</a>
-        <a href="https://monumental-phoenix-555968.netlify.app/#account-deletion" data-link="deletion" target="_blank" rel="noopener noreferrer">계정 삭제</a>
+        <a href="terms.html" data-link="terms" target="_blank" rel="noopener noreferrer">이용약관</a>
+        <a href="privacy.html" data-link="privacy" target="_blank" rel="noopener noreferrer">개인정보처리방침</a>
+        <a href="privacy.html#account-deletion" data-link="deletion" target="_blank" rel="noopener noreferrer">계정 삭제 안내</a>
       </nav>
     </div>
     <div class="footer-meta">
       <p style="margin:0">
-        © 2026 찰진게임즈 (Chaljin Games). 대표 강재욱<span class="sep">·</span>사업자등록번호 <span data-config="businessNo">260-33-01929</span><span class="sep">·</span><a href="mailto:ahemsansdml123@gmail.com" data-mailto style="color:inherit">ahemsansdml123@gmail.com</a>
+        © 2026 찰진게임즈 (Chaljin Games). 대표 강재욱<span class="sep">·</span>사업자등록번호 <span data-config="businessNo">260-33-01929</span><span class="sep">·</span>대표전화 <a href="tel:010-4431-7984" data-config="phone" style="color:inherit">010-4431-7984</a><span class="sep">·</span><a href="mailto:ahemsansdml123@gmail.com" data-mailto style="color:inherit">ahemsansdml123@gmail.com</a>
       </p>
       <p class="pixel" style="margin:0">CHALJIN GAMES // MY RPG</p>
     </div>
@@ -821,6 +832,7 @@ main,.site-footer{position:relative; z-index:1}
     googlePlay: CFG.googlePlayUrl,
     steam: CFG.steamUrl,
     appStore: CFG.appStoreUrl,
+    terms: CFG.termsUrl,
     privacy: CFG.privacyUrl,
     deletion: CFG.accountDeletionUrl
   };
@@ -864,9 +876,10 @@ main,.site-footer{position:relative; z-index:1}
     el.setAttribute("href", href);
   });
 
-  /* ── 사업자등록번호 등 CONFIG 텍스트 ── */
-  Array.prototype.forEach.call(document.querySelectorAll('[data-config="businessNo"]'), function (el) {
-    if (CFG.businessNo) el.textContent = CFG.businessNo;
+  /* ── 사업자등록번호·대표 전화 등 CONFIG 텍스트 ── */
+  Array.prototype.forEach.call(document.querySelectorAll("[data-config]"), function (el) {
+    var key = el.getAttribute("data-config");
+    if (CFG[key]) el.textContent = CFG[key];
   });
 
   /* ── 모바일 메뉴 ── */
