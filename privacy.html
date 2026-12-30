@@ -142,10 +142,10 @@
     <p>운영자: <strong>찰진게임즈</strong> (개인사업자) · 대표: <strong>강재욱</strong> · 사업자등록번호 <strong>260-33-01929</strong></p>
     <div class="meta">
       <span>시행일: <span class="ph">2026년 12월 30일</span></span>
-      <span>버전 1.1</span>
+      <span>버전 1.2</span>
       <span>적용 서비스: Steam(PC) · Apple App Store(iOS) · Google Play(Android)</span>
     </div>
-    <p class="changelog">변경 이력: v1.0 (2026년 12월 24일) 최초 제정 → v1.1 (2026년 12월 30일) 사업자등록번호 추가 · Sentry 처리위탁 반영 · 개인정보 보호책임자 연락처 변경 · 이용약관 링크 추가</p>
+    <p class="changelog">변경 이력: v1.0 (2026년 12월 24일) 최초 제정 → v1.1 (2026년 12월 30일) 사업자등록번호 추가 · Sentry 처리위탁 반영 · 개인정보 보호책임자 연락처 변경 · 이용약관 링크 추가 → v1.2 (2026년 12월 30일) Google 로그인 수집 항목을 계정 식별 번호만 수집하는 실제 구조에 맞게 정정 · 계정 삭제 완료 안내 방식 정정</p>
   </header>
 
   <!-- 계정 삭제 경로를 페이지 최상단에 노출 (Google Play 정책: 쉽게 발견 가능해야 함) -->
@@ -182,7 +182,7 @@
           <tr>
             <td><strong>계정·로그인 정보</strong></td>
             <td>
-              · <strong>Google</strong>: Google 계정 고유 식별자(sub), 이메일 주소, 프로필 이름(제공 동의 시)<br>
+              · <strong>Google</strong>: Google 계정 고유 식별자(sub)만 수집 (이메일 주소·프로필 이름은 수집하지 않음)<br>
               · <strong>Apple(Sign in with Apple)</strong>: Apple 사용자 식별자, 이메일 주소(또는 Apple의 이메일 가리기 릴레이 주소), 이름(최초 로그인 시 제공 동의한 경우)<br>
               · <strong>Steam</strong>: Steam ID(64비트 숫자), Steam 프로필 닉네임·아바타 URL, 해당 게임 보유 여부
             </td>
@@ -214,8 +214,8 @@
             <td class="c">필수<br><small>(자동 수집)</small></td>
           </tr>
           <tr>
-            <td><strong>고객 문의 정보</strong></td>
-            <td>문의 내용, 문의 시 전달한 이메일 주소·닉네임, 첨부 파일, 답변 기록</td>
+            <td><strong>고객 문의·계정 삭제 요청 정보</strong></td>
+            <td>문의 또는 계정 삭제 요청 내용, 이메일로 접수한 경우 발신 이메일 주소(회신용)·닉네임, 첨부 파일, 답변·처리 기록</td>
             <td>이용자가 이메일·문의 채널로 직접 입력·제공</td>
             <td class="c">선택</td>
           </tr>
@@ -228,7 +228,7 @@
         </tbody>
       </table>
     </div>
-    <p class="small">※ 위 항목은 서비스 제공에 반드시 필요한 최소한의 정보입니다. 선택 항목에 동의하지 않아도 서비스 이용에는 제한이 없으나, 고객 문의 응대가 어려울 수 있습니다.</p>
+    <p class="small">※ 위 항목은 서비스 제공에 반드시 필요한 최소한의 정보입니다. 선택 항목에 동의하지 않아도 서비스 이용에는 제한이 없으나, 고객 문의 응대가 어려울 수 있습니다. Google 로그인 시에는 계정 식별 번호만 수집하며 이메일 주소·이름은 수집하지 않고, 이용자가 이메일로 문의하거나 계정 삭제를 요청한 경우에만 회신을 위해 발신 이메일 주소를 처리합니다.</p>
 
     <h3>3. 개인정보의 처리 목적</h3>
     <ol>
@@ -245,7 +245,7 @@
     <ul>
       <li>회원의 개인정보는 <strong>계정이 존재하는 동안</strong> 또는 <strong>수집한 목적을 달성할 때까지</strong> 보유합니다.</li>
       <li><strong>회원 탈퇴(계정 삭제) 시 지체 없이 파기</strong>합니다. 다만, 다음의 정보는 관련 법령에 따라 일정 기간 별도 보관합니다.</li>
-      <li>장기 미이용 계정: 최종 접속일로부터 <strong>1년</strong> 동안 서비스를 이용하지 않은 계정은 휴면 계정으로 전환하거나 파기하며, 전환 전 사전에 이메일 등으로 알립니다. 이용자가 원하면 언제든지 계정을 삭제할 수 있습니다.</li>
+      <li>장기 미이용 계정: 최종 접속일로부터 <strong>1년</strong> 동안 서비스를 이용하지 않은 계정은 휴면 계정으로 전환하거나 파기하며, 전환 전 사전에 게임 내 공지 등으로 알립니다. 이용자가 원하면 언제든지 계정을 삭제할 수 있습니다.</li>
     </ul>
     <div class="table-wrap">
       <table>
@@ -264,7 +264,7 @@
     </div>
     <h4>4-2. 파기 절차 및 방법</h4>
     <ul>
-      <li><strong>절차</strong>: 개인정보 보유 목적이 달성되거나 계정 삭제 요청이 확인되면, 내부 절차에 따라 해당 정보를 선별하여 지체 없이 파기합니다. 법령에 따라 보관해야 하는 정보는 별도의 분리된 저장소에 보관한 뒤 보관 기간이 끝나면 파기합니다.</li>
+      <li><strong>절차</strong>: 개인정보 보유 목적이 달성되거나 계정 삭제 요청이 확인되면, 내부 절차에 따라 해당 정보를 선별하여 지체 없이 파기합니다. 운영 중 생성된 백업 사본에 남은 동일 이용자의 자료도 함께 파기 대상에 포함됩니다. 법령에 따라 보관해야 하는 정보는 별도의 분리된 저장소에 보관한 뒤 보관 기간이 끝나면 파기합니다.</li>
       <li><strong>방법</strong>: 전자적 파일은 복구할 수 없는 방법으로 영구 삭제하고, 출력물 등 서면은 분쇄하거나 소각합니다.</li>
     </ul>
 
@@ -287,7 +287,7 @@
           <tr>
             <td>Google LLC / Google Ireland Limited (Google Play, Google 로그인)</td>
             <td>미국, 아일랜드</td>
-            <td>Google 계정 식별자, 이메일, 기기·구매 정보</td>
+            <td>Google 계정 식별자, 기기·구매 정보</td>
             <td>로그인 인증, 앱 배포, 결제 처리</td>
             <td>위탁 계약 기간 및 해당 사업자 정책에 따름</td>
           </tr>
@@ -335,7 +335,7 @@
       <li>개인정보 수집·이용 및 마케팅 수신 등 <strong>동의의 철회</strong></li>
       <li><strong>계정 및 데이터 삭제</strong> 요청(자세한 내용은 아래 <a href="#account-deletion">계정 및 데이터 삭제 안내</a> 참고)</li>
     </ul>
-    <p>권리 행사는 게임 내 설정 메뉴 또는 <strong>ahemsansdml123@gmail.com</strong>로 요청할 수 있으며, 회사는 본인 확인 후 지체 없이(늦어도 10일 이내) 조치하고 결과를 알려드립니다. 대리인을 통한 행사도 가능하며, 이 경우 위임장 등 확인 서류를 요청할 수 있습니다. 이용자가 개인정보의 오류에 대한 정정을 요청한 경우, 정정을 완료하기 전까지 해당 개인정보를 이용하거나 제공하지 않습니다.</p>
+    <p>권리 행사는 게임 내 설정 메뉴 또는 <strong>ahemsansdml123@gmail.com</strong>로 요청할 수 있으며, 회사는 본인 확인 후 지체 없이(늦어도 10일 이내) 조치하고 결과를 안내합니다(이메일로 요청한 경우 요청하신 이메일 주소로 회신). 대리인을 통한 행사도 가능하며, 이 경우 위임장 등 확인 서류를 요청할 수 있습니다. 이용자가 개인정보의 오류에 대한 정정을 요청한 경우, 정정을 완료하기 전까지 해당 개인정보를 이용하거나 제공하지 않습니다.</p>
 
     <h3>8. 개인정보 보호책임자 및 문의처</h3>
     <div class="table-wrap">
@@ -379,6 +379,7 @@
     <h3>13. 개인정보처리방침의 변경</h3>
     <p>이 개인정보처리방침은 시행일부터 적용됩니다. 법령·정책 또는 서비스 변경에 따라 내용이 추가·삭제·수정될 경우, 변경 사항을 시행일 최소 7일 전(중요한 내용의 경우 30일 전)부터 본 페이지 또는 게임 내 공지를 통해 알리겠습니다.</p>
     <ul>
+      <li><strong>v1.2 (2026년 12월 30일)</strong>: Google 로그인 수집 항목을 계정 식별 번호만 수집하는 실제 구조에 맞게 정정, 계정 삭제 완료 안내 방식 정정</li>
       <li><strong>v1.1 (2026년 12월 30일)</strong>: 사업자등록번호 추가, 개인정보 처리위탁 및 국외 이전 표에 Sentry(Functional Software, Inc.) 추가, 개인정보 보호책임자 전화번호 변경(듀얼넘버 도입), 이용약관 링크 추가</li>
       <li><strong>v1.0 (2026년 12월 24일)</strong>: 개인정보처리방침 및 계정 및 데이터 삭제 안내 최초 제정·시행</li>
     </ul>
@@ -386,7 +387,7 @@
     <h3>14. 청약철회 및 환불 안내</h3>
     <p>유료 콘텐츠의 청약철회·환불은 「전자상거래 등에서의 소비자보호에 관한 법률」 및 각 플랫폼(Google Play·App Store·Steam)의 환불 정책에 따릅니다. 환불 요청은 구매가 이루어진 플랫폼의 고객센터를 통해 신청하거나 <strong>ahemsansdml123@gmail.com</strong>로 문의할 수 있습니다.</p>
 
-    <p class="small" style="margin-bottom:18px">공고일: <span class="ph">2026년 12월 30일</span> · 시행일: <span class="ph">2026년 12월 30일</span> · 버전 <span class="ph">1.1</span></p>
+    <p class="small" style="margin-bottom:18px">공고일: <span class="ph">2026년 12월 30일</span> · 시행일: <span class="ph">2026년 12월 30일</span> · 버전 <span class="ph">1.2</span></p>
   </section>
 
   <!-- 2. 계정 및 데이터 삭제 안내 (#account-deletion)                 -->
@@ -397,13 +398,16 @@
       <strong>나만의 RPG</strong> (개발·운영: <strong>찰진게임즈</strong>) 계정을 삭제하는 방법을 안내합니다. <strong>앱을 실행할 수 없거나 이미 앱을 삭제한 경우에도</strong> 아래 웹 요청 방법으로 계정을 삭제할 수 있습니다. 거주 지역과 관계없이 모든 이용자가 이용할 수 있습니다.
     </div>
 
-    <h3>1. 앱에서 계정 삭제하기 (가장 빠른 방법)</h3>
+    <h3>1. 앱에서 계정 삭제하기 <small>(앱 내 메뉴 준비 중)</small></h3>
+    <div class="notice">
+      앱 내 <strong>계정 삭제</strong> 메뉴는 현재 준비 중입니다. 준비가 완료되면 아래 순서로 삭제를 접수할 수 있으며, 그때까지는 아래 <strong>2번 이메일 요청</strong>을 이용해 주세요.
+    </div>
     <ol class="steps danger">
       <li><b>게임 실행 후 로그인</b>삭제할 계정으로 로그인합니다.</li>
       <li><b>설정 메뉴로 이동</b> 메인 화면 우측 상단의 <strong>설정(⚙)</strong>을 누릅니다.</li>
       <li><b>계정 → 계정 삭제 선택</b> “계정 삭제” 항목을 누르고, 삭제되는 데이터와 보관되는 데이터에 대한 안내를 확인합니다.</li>
       <li><b>최종 확인</b> 안내 문구를 확인하고 “계정 삭제”를 눌러 요청을 접수합니다. <small>(실수로 삭제되지 않도록 확인 단계가 있습니다.)</small></li>
-      <li><b>처리 및 완료 안내</b> 계정 및 관련 데이터는 영업일 기준 <strong>7일 이내</strong>에 영구 삭제되며, 완료 시 등록된 이메일 또는 앱 알림으로 알려드립니다.</li>
+      <li><b>처리 및 완료 안내</b> 계정 및 관련 데이터는 영업일 기준 <strong>7일 이내</strong>에 영구 삭제됩니다. 게임은 이메일·푸시 알림을 수집하거나 발송하지 않으므로, 앱에서 접수한 경우 앱 화면에서 접수·처리 상태를 안내하고, 이메일로 요청한 경우 요청하신 이메일 주소로 처리 완료를 회신합니다.</li>
     </ol>
     <div class="path"><b>경로</b><span class="arrow">›</span>설정(⚙)<span class="arrow">›</span>계정<span class="arrow">›</span>계정 삭제<span class="arrow">›</span>확인<span class="arrow">›</span>삭제 요청</div>
 
@@ -413,7 +417,7 @@
       <li><b>이메일 보내기</b> 받는 사람: <strong>ahemsansdml123@gmail.com</strong> / 제목: <strong>나만의 RPG 계정 삭제 요청</strong></li>
       <li><b>아래 양식을 복사해 본문에 작성</b> 본인 확인에 필요한 최소한의 정보만 적어 주세요.</li>
       <li><b>본인 확인</b> 요청하신 플랫폼 계정으로 본인 확인을 진행합니다. (영업일 기준 최대 2일 소요)</li>
-      <li><b>삭제 처리 및 완료 회신</b> 요청 접수일로부터 영업일 기준 <strong>7일 이내</strong>에 계정과 관련 데이터를 영구 삭제하고, 완료 사실을 회신합니다.</li>
+      <li><b>삭제 처리 및 완료 회신</b> 요청 접수일로부터 영업일 기준 <strong>7일 이내</strong>에 계정과 관련 데이터를 영구 삭제하고, 완료 사실을 요청하신 이메일 주소로 회신합니다.</li>
     </ol>
 
     <div class="template" aria-label="계정 삭제 요청 양식">제목: 나만의 RPG 계정 삭제 요청
@@ -439,9 +443,10 @@
             <td>
               <ul style="margin:0">
                 <li>플랫폼 계정 식별자 및 연동 정보(Google·Apple·Steam 연결 정보)</li>
-                <li>이메일 주소, 이름, 닉네임 등 계정 정보</li>
+                <li>계정 정보(닉네임 등, Apple 로그인 시 제공된 이름·이메일은 해당 시) 및 이메일 문의·삭제 요청 시 제공한 발신 이메일 주소</li>
                 <li>게임 저장 데이터: 캐릭터, 레벨·경험치, 스킬, 인벤토리·장비·재화, 퀘스트·업적·도감, 플레이 시간, 설정값</li>
                 <li>크로스플랫폼 세이브 데이터 및 계정 연동 이력</li>
+                <li>운영 중 생성된 백업 사본에 남은 동일 이용자 자료</li>
                 <li>고객 문의 내용·답변 기록(법정 보관 대상 제외)</li>
                 <li>광고·마케팅 수신 동의 정보(해당 시)</li>
               </ul>
@@ -477,9 +482,9 @@
       <table>
         <thead><tr><th>단계</th><th>내용</th><th class="c">소요 기간</th></tr></thead>
         <tbody>
-          <tr><td>앱 내 요청</td><td>요청 즉시 접수, 본인 확인 불요</td><td class="c">즉시 접수</td></tr>
+          <tr><td>앱 내 요청 <small>(메뉴 준비 중)</small></td><td>요청 즉시 접수, 본인 확인 불요 (준비 완료 후)</td><td class="c">즉시 접수</td></tr>
           <tr><td>웹 요청</td><td>이메일 접수 후 본인 확인</td><td class="c">최대 2영업일</td></tr>
-          <tr><td>계정 및 데이터 영구 삭제</td><td>삭제 진행 및 완료 회신</td><td class="c">접수 확인 후 7영업일 이내</td></tr>
+          <tr><td>계정 및 데이터 영구 삭제</td><td>삭제 진행 및 결과 안내(앱 화면 또는 이메일 회신)</td><td class="c">접수 확인 후 7영업일 이내</td></tr>
         </tbody>
       </table>
     </div>
@@ -494,14 +499,14 @@
     <h3>1. Who we are and what we collect</h3>
     <p><strong>나만의 RPG</strong> (“the Game”) is operated by <strong>찰진게임즈</strong> (business name), Republic of Korea. To provide the Game across Steam (PC), the Apple App Store (iOS) and Google Play (Android), we collect:</p>
     <ul>
-      <li><strong>Account / sign-in data</strong>: Google account ID and email; Apple user identifier, email (including Apple’s Hide My Email relay address) and name if shared; Steam ID, profile nickname/avatar and game ownership status.</li>
+      <li><strong>Account / sign-in data</strong>: Google account ID (unique identifier) only — we do not collect your Google email address or name; Apple user identifier, email (including Apple’s Hide My Email relay address) and name if shared; Steam ID, profile nickname/avatar and game ownership status.</li>
       <li><strong>Cross-platform link data</strong>: identifiers linking your Google / Apple / Steam accounts to one Game account.</li>
       <li><strong>Game save &amp; usage data</strong>: characters, level/XP, skills, inventory, currency, quests, achievements, playtime and settings.</li>
       <li><strong>Purchase data</strong>: store order/receipt ID, product, purchase date, amount and refund records. Payment card details are processed by Google, Apple or Steam and are never collected by us.</li>
       <li><strong>Device / log data</strong>: IP address, device model, OS and app version, language/country, access timestamps and crash/diagnostic logs.</li>
-      <li><strong>Support inquiries</strong> you send to us (optional).</li>
+      <li><strong>Support inquiries</strong> and account-deletion requests you send to us by email (optional) — if you email us, we process your sender email address to reply to you.</li>
     </ul>
-    <p>We do <strong>not</strong> collect location, contacts, photos, health data or advertising identifiers at this time. The Game is intended for users aged <strong>15 and over</strong> and is not directed at children under 14.</p>
+    <p>For Google sign-in, we collect only your account identifier (unique ID) and do <strong>not</strong> collect your Google email address or name. We do <strong>not</strong> collect location, contacts, photos, health data or advertising identifiers at this time. The Game is intended for users aged <strong>15 and over</strong> and is not directed at children under 14.</p>
 
     <h3>2. Purpose, retention and sharing</h3>
     <p>We use the data to create and authenticate accounts, provide cross-platform cloud saves, process purchases and refunds, respond to support requests, prevent abuse and comply with law. Account data is deleted when your account is deleted, except where retention is required by Korean law (e-commerce records: 5 years for contract/payment records, 3 years for complaint/dispute records, 6 months for advertising records; tax records: 5 years; access logs: 3 months under the Protection of Communications Secrets Act).</p>
@@ -512,14 +517,14 @@
 
     <h3>4. Account &amp; data deletion (summary)</h3>
     <ul>
-      <li><strong>In the Game</strong>: Settings (⚙) → Account → Delete Account → confirm. <em>(Data begins deletion immediately; completion notice is sent.)</em></li>
-      <li><strong>On the web (no app required)</strong>: email <strong>ahemsansdml123@gmail.com</strong> with the subject “<strong>나만의 RPG Account Deletion Request</strong>”, including (1) sign-in platform (Google / Apple / Steam), (2) that platform’s email address or your in-game nickname/member ID, and (3) any other linked platform accounts. We verify ownership (up to 2 business days) and permanently delete the account and associated data <strong>within 7 business days</strong> of confirming the request, then confirm completion to you.</li>
-      <li><strong>Deleted</strong>: account identifiers, linked sign-in data, email/name/nickname, all game save data (characters, level, inventory, currency, achievements, playtime), cross-platform link data, and support records (unless legally retained).</li>
+      <li><strong>In the Game</strong> <em>(menu being prepared)</em>: Settings (⚙) → Account → Delete Account → confirm. Once available, the acceptance and processing status are shown on screen. The Game does not collect email addresses at sign-in or send email or push notifications; if you request deletion by email, we reply to that email address when processing is complete.</li>
+      <li><strong>On the web (no app required)</strong>: email <strong>ahemsansdml123@gmail.com</strong> with the subject “<strong>나만의 RPG Account Deletion Request</strong>”, including (1) sign-in platform (Google / Apple / Steam), (2) that platform’s email address or your in-game nickname/member ID, and (3) any other linked platform accounts. We verify ownership (up to 2 business days) and permanently delete the account and associated data <strong>within 7 business days</strong> of confirming the request, then reply to the email address you wrote from confirming completion.</li>
+      <li><strong>Deleted</strong>: account identifiers, linked sign-in data, account profile data such as nickname (and Apple-provided name/email if shared), any sender email address you used to contact us, all game save data (characters, level, inventory, currency, achievements, playtime), cross-platform link data, backup copies of the same user’s data created during operation, and support records (unless legally retained).</li>
       <li><strong>Retained under Korean law</strong>: contract/payment/refund records (5 years), complaint/dispute records (3 years), advertising records (6 months), tax records (5 years), access logs (3 months). These are kept separately and destroyed when the period ends.</li>
       <li><strong>Platform accounts are not deleted</strong>: your Google, Apple or Steam account remains with those providers. For Apple sign-in, we also request revocation of Sign in with Apple tokens. If you have an active subscription, cancel it in Google Play or the App Store first. To delete only your game save while keeping the account, use Settings → Account → Reset Game Data or email us with the subject “Data Deletion Request (Keep Account)”.</li>
       <li>This deletion path is available to all users worldwide. Estimated timeline: 7 business days after the request is confirmed.</li>
     </ul>
-    <p class="small">Contact: <strong>ahemsansdml123@gmail.com</strong> · <strong>본 페이지</strong> · Effective date: <strong>2026년 12월 30일</strong> (v1.1)</p>
+    <p class="small">Contact: <strong>ahemsansdml123@gmail.com</strong> · <strong>본 페이지</strong> · Effective date: <strong>2026년 12월 30일</strong> (v1.2)</p>
   </section>
 
   <footer>
